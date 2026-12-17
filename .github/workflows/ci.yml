@@ -10,6 +10,9 @@ jobs:
   build-and-test:
     name: Build & Test (Java 17)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
 
     steps:
       - name: Checkout Repository

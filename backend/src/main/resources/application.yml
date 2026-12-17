@@ -100,6 +100,6 @@ ai:
 reporting:
   export:
     enabled: ${REPORTING_EXPORT_ENABLED:false}
-    directory: ${REPORTING_EXPORT_DIRECTORY:power-bi/data}
-    validation-directory: ${REPORTING_VALIDATION_DIRECTORY:power-bi/validation}
+    directory: ${REPORTING_EXPORT_DIRECTORY:../power-bi/data}
+    validation-directory: ${REPORTING_VALIDATION_DIRECTORY:../power-bi/validation}
     lookback-days: 90

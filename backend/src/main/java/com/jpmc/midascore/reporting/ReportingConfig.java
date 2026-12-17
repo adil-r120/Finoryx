@@ -17,8 +17,8 @@ public class ReportingConfig {
 
     public ReportingConfig(
             @Value("${reporting.export.enabled:false}") boolean exportEnabled,
-            @Value("${reporting.export.directory:power-bi/data}") String exportDirectory,
-            @Value("${reporting.export.validation-directory:power-bi/validation}") String validationDirectory,
+            @Value("${reporting.export.directory:../power-bi/data}") String exportDirectory,
+            @Value("${reporting.export.validation-directory:../power-bi/validation}") String validationDirectory,
             @Value("${analytics.reporting-timezone:Asia/Kolkata}") String reportingTimezone,
             @Value("${reporting.export.lookback-days:90}") int lookbackDays) {
         this.exportEnabled = exportEnabled;

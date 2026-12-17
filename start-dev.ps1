@@ -88,7 +88,7 @@ try {
     Write-Host "[3/4] Starting Spring Boot Backend on http://localhost:33400 ..." -ForegroundColor Cyan
     $procs += Start-Process -FilePath "cmd.exe" `
         -ArgumentList "/c", "mvnw.cmd spring-boot:run" `
-        -WorkingDirectory $RootDir `
+        -WorkingDirectory (Join-Path $RootDir "backend") `
         -PassThru -NoNewWindow
 
     # 6. Start React Vite Frontend (port 5173)
