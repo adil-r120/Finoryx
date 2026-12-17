@@ -20,7 +20,7 @@ Finoryx models an end-to-end financial ledger and intelligence platform:
 - **Role-Based Security**: Stateless JWT authentication, BCrypt password hashing, login throttling, token revocation, server-side account ownership (`ADMIN`, `ANALYST`, `CUSTOMER`), and security audit logs.
 - **Financial & Business Analytics**: Platform KPIs, `Asia/Kolkata` reporting boundaries, period-over-period comparisons, 24-hour/day-of-week/amount-tier behavior analytics, Customer 360 profiles, activity segmentation, top-customer concentration, and deterministic business insights.
 - **ML Fraud Monitoring**: Non-blocking FastAPI Random Forest (`v1.1.0`) risk scoring, prediction coverage tracking, and an offline PaySim benchmark comparison dashboard (`v1.0.0` vs `v1.1.0`).
-- **AI Financial Assistant (Midas AI)**: Read-only natural-language Q&A backed by Spring Boot financial context, Google Gemini API integration, and deterministic local fallback.
+- **AI Financial Assistant (Finoryx AI)**: Read-only natural-language Q&A backed by Spring Boot financial context, Google Gemini API integration, and deterministic local fallback.
 - **PDF & CSV Financial Reporting**: Selectable, multi-page A4 PDF reports (`jsPDF` + `jspdf-autotable`) and formula-safe UTF-8 CSV exports for account statements, filtered transaction histories, monthly summaries, platform reports, fraud monitoring, and ML model performance.
 
 ---
@@ -57,10 +57,12 @@ flowchart LR
 ## 5. Project Folder Structure
 
 ```text
-MidasCore/
-├── src/main/java/com/jpmc/midascore/   # Spring Boot controllers, services, entities, repositories, security
-├── src/main/resources/                 # application.yml, Flyway migrations, prompts, legacy static HTML
-├── src/test/java/com/jpmc/midascore/   # JUnit 5 & Spring Boot integration tests
+Finoryx/
+├── backend/                            # Spring Boot 3.2.5 Maven project
+│   ├── src/main/java/com/jpmc/midascore/   # Controllers, services, entities, repositories, security
+│   ├── src/main/resources/                 # application.yml, Flyway migrations, prompts, legacy static HTML
+│   ├── src/test/java/com/jpmc/midascore/   # JUnit 5 & Spring Boot integration tests
+│   └── pom.xml                             # Maven build configuration
 ├── frontend/                           # React 19 + TypeScript + Vite dashboard & PDF/CSV reporting
 │   ├── public/fonts/                   # Open-source NotoSans font for INR PDF rendering
 │   ├── src/                            # Pages, components, hooks, services, types, utilities, Vitest tests
@@ -71,8 +73,10 @@ MidasCore/
 ├── services/                           # External incentive microservice JAR
 ├── docs/                               # Technical architecture, API, security, analytics & ML documentation
 ├── .github/workflows/                  # GitHub Actions CI configuration
-├── .env.example                        # Environment variable placeholders
-└── pom.xml                             # Maven build configuration
+├── start-dev.ps1                       # One-command Windows local dev launcher (all services)
+├── docker-compose.yml                  # Containerized Kafka, Incentive service & backend stack
+├── Dockerfile                          # Multi-stage backend container build
+└── .env.example                        # Environment variable placeholders
 ```
 
 ---
@@ -115,7 +119,7 @@ MidasCore/
 ## 10. Authentication and Authorization
 
 - **Roles**:
-  - `CUSTOMER`: Own balance, transfers, transaction history, personal analytics, personal risk alerts, Midas AI, personal PDF/CSV reports.
+  - `CUSTOMER`: Own balance, transfers, transaction history, personal analytics, personal risk alerts, Finoryx AI, personal PDF/CSV reports.
   - `ANALYST`: Aggregate financial analytics, pseudonymized customer insights, fraud monitoring, ML model performance, aggregate reports.
   - `ADMIN`: Platform-wide analytics, transaction history, user management, security audit logs, fraud prediction inspection, platform reports.
 - **Security Controls**: In-memory JWT storage in React, BCrypt (`strength=12`), token-version invalidation on password change/logout, and HTTP `401`/`403` enforcement.
@@ -143,6 +147,16 @@ MidasCore/
 - **Node.js 20+** and **npm**
 - **Python 3.11+** (for the optional FastAPI ML service)
 
+### Quick Start (Windows PowerShell)
+
+Start the ML service (`:8001`), Incentive service (`:8080`), Spring Boot backend (`:33400`), and React frontend (`:5173`) together with synthetic demo data and session-generated demo credentials:
+
+```powershell
+.\start-dev.ps1
+```
+
+Optional flags: `-NoDemo` (disable `analytics-demo` profile), `-SkipMl`, `-SkipIncentive`.
+
 ### 13. Environment Configuration
 
 Copy values from [.env.example](.env.example) into your shell session (never commit `.env` or secrets):
@@ -156,6 +170,8 @@ $env:GEMINI_ENABLED = "false"
 ### 14. Running the Backend
 
 ```powershell
+cd backend
+
 # Standard H2 mode (port 33400)
 .\mvnw.cmd spring-boot:run
 
@@ -190,6 +206,7 @@ cd machine-learning
 
 ```powershell
 # Java Backend (JUnit 5 + Spring Boot Test + Embedded Kafka)
+cd backend
 .\mvnw.cmd clean verify -B
 
 # Python ML Suite
@@ -211,18 +228,18 @@ npm run build
 - **Active Database**: H2 is the active local database; PostgreSQL runtime verification and Flyway migrations for post-Phase 2 entities (`fraud_predictions`, `app_users`, `revoked_tokens`, `security_audit_records`, `chat_conversations`, `chat_messages`) remain deferred.
 - **ML Model**: Trained on synthetic PaySim data; outputs uncalibrated monitoring scores rather than real-world banking fraud probabilities.
 - **Gemini AI**: Live AI responses require an external `GEMINI_API_KEY` and network access; local deterministic fallback handles offline/timeout scenarios.
-- **Legacy HTML Dashboard**: Preserved at `/` (`src/main/resources/static/index.html`) alongside the modern React frontend.
+- **Legacy HTML Dashboard**: Preserved at `/` (`backend/src/main/resources/static/index.html`) alongside the modern React frontend.
 
 ---
 
 ## 19. Future Improvements
 
 - Complete PostgreSQL Flyway migrations (`V5+`) and run full integration verification against a live PostgreSQL instance.
-- Add document-based RAG over financial policy documents for Midas AI.
+- Add document-based RAG over financial policy documents for Finoryx AI.
 - Configure external object storage / Git LFS for large `.joblib` ML artifacts and release binaries.
 
 ---
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
