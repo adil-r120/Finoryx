@@ -228,7 +228,7 @@ describe('FinancialAnalyticsPage', () => {
       expect(screen.getAllByText('₹2,84,770.78').length).toBeGreaterThan(0)
     );
     expect(screen.getByText('-3.69%')).toBeInTheDocument();
-    expect(screen.getByText('Insufficient balance')).toBeInTheDocument();
+    expect(screen.getAllByText('Insufficient balance').length).toBeGreaterThan(0);
     expect(await screen.findByText('Peak Transaction Hour')).toBeInTheDocument();
     expect(screen.getByText('Peak Transaction Hours (IST)')).toBeInTheDocument();
   });

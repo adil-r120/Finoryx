@@ -58,6 +58,7 @@ describe('LoginForm', () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
 
     resolveLogin!();
+    await waitFor(() => expect(submitBtn).not.toBeDisabled());
   });
 
   it('displays error message when login fails', async () => {

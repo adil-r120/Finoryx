@@ -1,5 +1,28 @@
 import '@testing-library/jest-dom/vitest';
+import React from 'react';
 import { vi } from 'vitest';
+
+vi.mock('recharts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('recharts')>();
+  return {
+    ...actual,
+    ResponsiveContainer: ({
+      children,
+    }: {
+      children?: React.ReactNode;
+    }) =>
+      React.createElement(
+        'div',
+        { style: { width: 800, height: 400 } },
+        React.isValidElement(children)
+          ? React.cloneElement(
+              children as React.ReactElement<{ width?: number; height?: number }>,
+              { width: 800, height: 400 }
+            )
+          : children
+      ),
+  };
+});
 
 function createStorageMock(): Storage {
   let store = new Map<string, string>();
