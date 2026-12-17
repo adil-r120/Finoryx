@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # 1. Apache Kafka Message Broker (KRaft mode, zero-Zookeeper)
   kafka:
@@ -56,5 +54,10 @@ services:
       kafka:
         condition: service_healthy
       incentive-service:
-        condition: service_started
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/localhost/33400' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 

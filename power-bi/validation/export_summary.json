@@ -1,0 +1,62 @@
+{
+  "exportTimestampUtc" : "2026-12-17T14:07:01.019784300Z",
+  "reportingTimezone" : "Asia/Kolkata",
+  "reportingStartDate" : "2026-09-19",
+  "reportingEndDate" : "2026-12-17",
+  "dataSource" : "H2 in-memory database (analytics-demo)",
+  "syntheticData" : true,
+  "dataQualityStatus" : "PASS",
+  "reconciliationStatus" : "PASS",
+  "exportDurationMs" : 519,
+  "datasets" : {
+    "customers.csv" : {
+      "fileName" : "customers.csv",
+      "rowCount" : 50,
+      "columnCount" : 4,
+      "fileSizeBytes" : 1846,
+      "sha256" : "9387df7c03d6618f919591dcf90d1c6279f57aff846e57b2ac290e33e36a787e"
+    },
+    "transactions.csv" : {
+      "fileName" : "transactions.csv",
+      "rowCount" : 850,
+      "columnCount" : 18,
+      "fileSizeBytes" : 121612,
+      "sha256" : "ceb86e5fccb1eba0d8ea656f8147ad8ae345113349479099c03f7bb48c9fde53"
+    },
+    "transaction_attempts.csv" : {
+      "fileName" : "transaction_attempts.csv",
+      "rowCount" : 1000,
+      "columnCount" : 11,
+      "fileSizeBytes" : 99538,
+      "sha256" : "918fb3a7ca3b4eb32d85b4dbfe63d7a45365efc73ce7acfa56a082d78c77c4ff"
+    },
+    "fraud_predictions.csv" : {
+      "fileName" : "fraud_predictions.csv",
+      "rowCount" : 850,
+      "columnCount" : 11,
+      "fileSizeBytes" : 115516,
+      "sha256" : "32c8f46286b9c86ee0e085346d2f1ef1a7902ff81ffda195b4288df267da8693"
+    },
+    "customer_summary.csv" : {
+      "fileName" : "customer_summary.csv",
+      "rowCount" : 50,
+      "columnCount" : 21,
+      "fileSizeBytes" : 7768,
+      "sha256" : "71619b2d77e4ae175fd1a1dc08e6f90e18aa02d199705277eafe5411bc873063"
+    },
+    "calendar.csv" : {
+      "fileName" : "calendar.csv",
+      "rowCount" : 91,
+      "columnCount" : 15,
+      "fileSizeBytes" : 8369,
+      "sha256" : "b7306e1db257a2974ce331b0b675f535b2b1ef338d8b512653e7b7a8544251fb"
+    },
+    "model_performance.csv" : {
+      "fileName" : "model_performance.csv",
+      "rowCount" : 10,
+      "columnCount" : 18,
+      "fileSizeBytes" : 1397,
+      "sha256" : "1c82334c7808bbf71fbfdd94c0e9c3bad4ef4a838593ee8ddba2dafeafc349ed"
+    }
+  }
+}
