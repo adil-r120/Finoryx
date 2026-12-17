@@ -89,7 +89,7 @@ export function RiskDistributionChart({ distribution, isLoading }: RiskDistribut
               <li key={item.riskLevel} className="rounded-lg bg-[var(--bg-elevated)]/60 p-2">
                 <p className="text-[var(--text-secondary)]">{item.label}</p>
                 <p className="tabular-nums mt-0.5 font-bold text-[var(--text-primary)]">
-                  {item.count} ({item.percentage.toFixed(1)}%)
+                  {item.count} ({item.percentage !== null ? `${item.percentage.toFixed(1)}%` : 'N/A'})
                 </p>
               </li>
             ))}

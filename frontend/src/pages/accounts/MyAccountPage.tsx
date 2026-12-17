@@ -63,7 +63,7 @@ export function MyAccountPage() {
                   });
                   await downloadAccountStatementPdf({
                     accountId: user.financialAccountId,
-                    currentBalance: balanceQuery.data?.balance ?? null,
+                    currentBalance: balanceQuery.data?.amount ?? null,
                     balanceAsOf: new Date().toISOString(),
                     startDate: range.startDate,
                     endDate: range.endDate,

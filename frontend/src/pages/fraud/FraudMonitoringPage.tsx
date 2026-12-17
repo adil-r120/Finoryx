@@ -85,7 +85,7 @@ export function FraudMonitoringPage() {
     downloadCsvFile(
       `risk-distribution-${range.startDate}-to-${range.endDate}.csv`,
       ['Risk Level', 'Count', 'Percentage (%)'],
-      dist.map((d) => [d.riskLevel, d.count, d.percentage.toFixed(2)])
+      dist.map((d) => [d.riskLevel, d.count, d.percentage !== null ? d.percentage.toFixed(2) : ''])
     );
   };
 
