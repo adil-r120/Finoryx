@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+﻿import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -72,7 +72,7 @@ function renderWithProviders(
   );
 }
 
-describe('Midas AI Floating Assistant & Composer', () => {
+describe('Finoryx AI Floating Assistant & Composer', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.mocked(assistantService.getAssistantStatus).mockResolvedValue({
@@ -92,15 +92,15 @@ describe('Midas AI Floating Assistant & Composer', () => {
 
   it('renders floating button on authenticated route and hides on /login and /assistant', () => {
     const { unmount } = renderWithProviders(CUSTOMER_USER, '/customer');
-    expect(screen.getByRole('button', { name: 'Ask Midas AI' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Ask Finoryx AI' })).toBeInTheDocument();
     unmount();
 
     const loginRender = renderWithProviders(null, '/login');
-    expect(screen.queryByRole('button', { name: 'Ask Midas AI' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ask Finoryx AI' })).not.toBeInTheDocument();
     loginRender.unmount();
 
     renderWithProviders(CUSTOMER_USER, '/assistant');
-    expect(screen.queryByRole('button', { name: 'Ask Midas AI' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ask Finoryx AI' })).not.toBeInTheDocument();
   });
 
   it('opens panel, validates composer (empty, Shift+Enter, 1000 char limit), and prevents duplicate submission', async () => {
@@ -116,10 +116,10 @@ describe('Midas AI Floating Assistant & Composer', () => {
     );
 
     renderWithProviders();
-    await user.click(screen.getByRole('button', { name: 'Ask Midas AI' }));
+    await user.click(screen.getByRole('button', { name: 'Ask Finoryx AI' }));
 
     expect(screen.getByText('How can I help with your finances?')).toBeInTheDocument();
-    const input = screen.getByLabelText('Message Midas AI');
+    const input = screen.getByLabelText('Message Finoryx AI');
     const sendBtn = screen.getByRole('button', { name: 'Send message' });
 
     // Whitespace-only cannot send
@@ -200,7 +200,7 @@ describe('Midas AI Floating Assistant & Composer', () => {
       });
 
     renderWithProviders();
-    await user.click(screen.getByRole('button', { name: 'Ask Midas AI' }));
+    await user.click(screen.getByRole('button', { name: 'Ask Finoryx AI' }));
     await user.click(screen.getByRole('button', { name: /check my current balance/i }));
 
     await waitFor(() => {
@@ -211,7 +211,7 @@ describe('Midas AI Floating Assistant & Composer', () => {
     await user.click(screen.getByRole('button', { name: 'Copy assistant response' }));
     expect(writeText).toHaveBeenCalledWith('Local summary text');
 
-    const input = screen.getByLabelText('Message Midas AI');
+    const input = screen.getByLabelText('Message Finoryx AI');
     await user.type(input, 'Next question{Enter}');
     await waitFor(() => expect(screen.getByText('Account data')).toBeInTheDocument());
 
@@ -245,9 +245,9 @@ describe('Midas AI Floating Assistant & Composer', () => {
       });
 
     renderWithProviders();
-    await user.click(screen.getByRole('button', { name: 'Ask Midas AI' }));
+    await user.click(screen.getByRole('button', { name: 'Ask Finoryx AI' }));
 
-    const input = screen.getByLabelText('Message Midas AI');
+    const input = screen.getByLabelText('Message Finoryx AI');
     await user.type(input, 'Check balance{Enter}');
 
     await waitFor(() => {

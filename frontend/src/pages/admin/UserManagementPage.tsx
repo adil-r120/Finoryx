@@ -181,7 +181,7 @@ export function UserManagementPage() {
 
         <Card
           title="Role Privileges Reference"
-          description="Configured permissions enforced per role across MidasCore"
+          description="Configured permissions enforced per role across Finoryx"
         >
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {(['ADMIN', 'CUSTOMER'] as UserRole[]).map((r) => (

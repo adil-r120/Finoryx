@@ -60,7 +60,7 @@ export function AssistantPanel() {
   return (
     <section
       role="dialog"
-      aria-label="Midas AI Financial Assistant"
+      aria-label="Finoryx AI Financial Assistant"
       aria-modal="false"
       className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[var(--bg-app)] sm:inset-auto sm:bottom-4 sm:right-6 sm:h-[min(680px,calc(100vh-3rem))] sm:w-[min(460px,calc(100vw-3rem))] sm:rounded-2xl sm:border sm:border-[var(--border-subtle)] sm:shadow-2xl"
     >

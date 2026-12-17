@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -71,7 +71,7 @@ export function RegisterForm({ onSubmitRegistration }: RegisterFormProps) {
           Create your account
         </h2>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-          Get started with MidasCore.
+          Get started with Finoryx.
         </p>
       </div>
 

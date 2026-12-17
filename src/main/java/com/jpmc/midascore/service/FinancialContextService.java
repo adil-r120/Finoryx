@@ -57,7 +57,7 @@ public class FinancialContextService {
         if (intent == FinancialIntent.HELP) {
             return new FinancialContextResult(
                     true, true, true,
-                    "I am your read-only MidasCore Financial Assistant. You can ask about balances, transaction history, cash flow, monthly summaries, rejection reasons, or fraud monitoring status.",
+                    "I am your read-only Finoryx Financial Assistant. You can ask about balances, transaction history, cash flow, monthly summaries, rejection reasons, or fraud monitoring status.",
                     Map.of("intent", "HELP", "role", user.role().name()),
                     Set.of()
             );
@@ -65,7 +65,7 @@ public class FinancialContextService {
         if (intent == FinancialIntent.UNSUPPORTED) {
             return new FinancialContextResult(
                     true, false, true,
-                    "I can only answer read-only questions about authorized financial data, analytics, and fraud monitoring in MidasCore.",
+                    "I can only answer read-only questions about authorized financial data, analytics, and fraud monitoring in Finoryx.",
                     Map.of("intent", "UNSUPPORTED"),
                     Set.of()
             );

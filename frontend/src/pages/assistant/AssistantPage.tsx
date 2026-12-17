@@ -101,7 +101,7 @@ export function AssistantPage() {
     : activeTitle || 'New Conversation';
 
   return (
-    <DashboardLayout title="Midas AI" breadcrumb="Financial Assistant">
+    <DashboardLayout title="Finoryx AI" breadcrumb="Financial Assistant">
       <div className="flex h-[calc(100vh-9.5rem)] min-h-[520px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
         {/* Desktop collapsible conversation history */}
         {!historyCollapsed && (

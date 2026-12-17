@@ -137,7 +137,7 @@ export function TransactionsPage() {
               const dateTag = filters.startDate && filters.endDate
                 ? `${filters.startDate}_${filters.endDate}`
                 : new Date().toISOString().slice(0, 10);
-              downloadTransactionsCsv(records, ownedAccountId, `MidasCore_Transactions_${dateTag}.csv`);
+              downloadTransactionsCsv(records, ownedAccountId, `Finoryx_Transactions_${dateTag}.csv`);
             }}
             onDownloadPdf={async () => {
               const records = await loadAllMatchingForExport();
@@ -151,7 +151,7 @@ export function TransactionsPage() {
                 records,
                 ownedAccountId,
                 periodLabel,
-                `MidasCore_Transactions_${dateTag}.pdf`
+                `Finoryx_Transactions_${dateTag}.pdf`
               );
             }}
           />

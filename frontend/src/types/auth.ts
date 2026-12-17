@@ -33,7 +33,7 @@ export const ROLE_PRIVILEGE_LABELS: Record<string, string> = {
   OWN_TRANSFERS_EXECUTE: 'Submit transfers & view own transaction history',
   OWN_ANALYTICS_VIEW: 'View personal financial analytics & risk alerts',
   OWN_REPORTS_EXPORT: 'Download personal account statements & summaries',
-  AI_ASSISTANT_USE: 'Use Midas AI financial assistant',
+  AI_ASSISTANT_USE: 'Use Finoryx AI financial assistant',
 };
 
 export const ROLE_PRIVILEGES_BY_ROLE: Record<UserRole, string[]> = {

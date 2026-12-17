@@ -61,7 +61,7 @@ export function ChatComposer({
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Ask about your financial activity..."
-          aria-label="Message Midas AI"
+          aria-label="Message Finoryx AI"
           maxLength={MAX_LENGTH + 50}
           className="max-h-[140px] min-h-[24px] flex-1 resize-none bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
         />

@@ -147,7 +147,7 @@ public class FinancialAssistantService {
     private Optional<AiResponseValidator.ValidatedAiContent> tryGenerateWithGemini(FinancialContextResult ctx) {
         try {
             String contextJson = objectMapper.writeValueAsString(ctx.sanitizedContext());
-            String prompt = "Explain the following verified MidasCore financial context concisely in JSON. "
+            String prompt = "Explain the following verified Finoryx financial context concisely in JSON. "
                     + "Use ONLY these numbers and facts: " + contextJson;
             Optional<JsonNode> raw = geminiClient.generateStructuredSummary(prompt);
             return raw.flatMap(node -> responseValidator.validate(node, ctx.allowedNumbers()));

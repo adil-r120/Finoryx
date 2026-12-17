@@ -52,7 +52,7 @@ export function SettingsPage() {
                     <Badge variant="info">Ledger</Badge>
                     <Badge variant="info">Analytics</Badge>
                     <Badge variant="info">ML Risk</Badge>
-                    <Badge variant="success">Midas AI</Badge>
+                    <Badge variant="success">Finoryx AI</Badge>
                   </dd>
                 </div>
               </dl>

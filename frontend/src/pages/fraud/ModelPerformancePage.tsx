@@ -195,7 +195,7 @@ export function ModelPerformancePage() {
               onDownloadCsv={() => {
                 if (!currentEntry) return;
                 downloadCsvFile(
-                  `MidasCore_Model_Performance_v${currentEntry.modelVersion}_${currentEntry.evaluationSplit}_${currentEntry.transactionCategory}.csv`,
+                  `Finoryx_Model_Performance_v${currentEntry.modelVersion}_${currentEntry.evaluationSplit}_${currentEntry.transactionCategory}.csv`,
                   [
                     'Model Version',
                     'Algorithm',
@@ -253,7 +253,7 @@ export function ModelPerformancePage() {
       <div className="space-y-6">
         <Alert variant="info" title="Offline PaySim Evaluation Notice">
           These metrics are offline benchmark results evaluated on synthetic PaySim financial data and
-          are strictly separate from live operational MidasCore transactions. Operational date filters
+          are strictly separate from live operational Finoryx transactions. Operational date filters
           do not apply to offline model evaluations.
         </Alert>
 

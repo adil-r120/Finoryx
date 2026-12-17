@@ -147,7 +147,7 @@ public class GeminiClient {
             ClassPathResource resource = new ClassPathResource("prompts/financial-assistant.txt");
             return new String(resource.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            return "You are the MidasCore Read-Only Financial Assistant. Use only backend-provided context.";
+            return "You are the Finoryx Read-Only Financial Assistant. Use only backend-provided context.";
         }
     }
 }

@@ -64,7 +64,7 @@ export function ChatMessageList({
       {/* Screen reader announcement for completed assistant response */}
       <div className="sr-only" aria-live="polite">
         {!isSending && latestAssistant && !privacyHidden
-          ? `Midas AI responded: ${latestAssistant.content.slice(0, 160)}`
+          ? `Finoryx AI responded: ${latestAssistant.content.slice(0, 160)}`
           : ''}
       </div>
 

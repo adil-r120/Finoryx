@@ -1,4 +1,4 @@
-import { ServerCrash } from 'lucide-react';
+﻿import { ServerCrash } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 interface ServerErrorPageProps {
@@ -14,7 +14,7 @@ export function ServerErrorPage({ onRetry }: ServerErrorPageProps) {
         </div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Service unavailable</h1>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          MidasCore encountered an unexpected error. Please retry in a moment.
+          Finoryx encountered an unexpected error. Please retry in a moment.
         </p>
         {onRetry && (
           <div className="mt-6">

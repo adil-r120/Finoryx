@@ -1,13 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-  <rect width="36" height="36" rx="9" fill="#0F172A" />
-  <path
-    d="M8.5 25V12.5L14.5 19.5L18 14.5L21.5 19.5L27.5 12.5V25"
+  <defs>
+    <linearGradient id="finoryxBg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#050A14" />
+    </linearGradient>
+    <radialGradient id="finoryxGlow" cx="24" cy="12" r="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="finoryxArc1" x1="9" y1="9.5" x2="23" y2="26.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="55%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="finoryxArc2" x1="15.5" y1="16.5" x2="25" y2="26.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D1FAE5" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+  </defs>
+  <rect
+    x="0.5"
+    y="0.5"
+    width="35"
+    height="35"
+    rx="9.5"
+    fill="url(#finoryxBg)"
     stroke="#34D399"
-    stroke-width="2.4"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    stroke-opacity="0.24"
   />
-  <circle cx="8.5" cy="12.5" r="2" fill="#34D399" />
-  <circle cx="18" cy="14.5" r="2" fill="#FFFFFF" />
-  <circle cx="27.5" cy="12.5" r="2" fill="#34D399" />
+  <rect width="36" height="36" rx="10" fill="url(#finoryxGlow)" />
+  <path
+    d="M9 26.5C9 15.8 14.5 9.5 23 9.5C23.5 9.5 23.7 10.1 23.4 10.5L21.3 13.7C16.2 13.8 13.6 18 13.6 26.5H9Z"
+    fill="url(#finoryxArc1)"
+  />
+  <path
+    d="M16 26.5C16 20.2 19.2 16.8 25.2 16.8C25.7 16.8 25.9 17.4 25.6 17.8L23.6 20.8C20.5 20.9 19.7 22.8 19.7 26.5H16Z"
+    fill="url(#finoryxArc2)"
+  />
+  <circle cx="26.2" cy="11.6" r="3.8" fill="#34D399" fill-opacity="0.24" />
+  <circle cx="26.2" cy="11.6" r="2.1" fill="#FFFFFF" />
 </svg>

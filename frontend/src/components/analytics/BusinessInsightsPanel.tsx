@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowUpRight, Info, Lightbulb, TrendingUp } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -35,7 +35,7 @@ export function BusinessInsightsPanel({
   return (
     <Card
       title="Business Insights"
-      description="Rule-based automated findings from backend metrics (separate from Midas AI)"
+      description="Rule-based automated findings from backend metrics (separate from Finoryx AI)"
     >
       {isLoading ? (
         <div className="space-y-2.5">

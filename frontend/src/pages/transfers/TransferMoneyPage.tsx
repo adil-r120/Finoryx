@@ -109,7 +109,7 @@ export function TransferMoneyPage() {
     <DashboardLayout title="Transfer Money" breadcrumb="Account Transfers">
       <PageHeader
         title="Transfer Money"
-        description="Send INR securely between MidasCore accounts with atomic settlement and idempotency protection."
+        description="Send INR securely between Finoryx accounts with atomic settlement and idempotency protection."
       />
 
       <div className="mx-auto max-w-xl">

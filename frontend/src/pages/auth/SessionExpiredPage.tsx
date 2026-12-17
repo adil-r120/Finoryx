@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { AuthLayout } from '@/layouts/AuthLayout';
 import { Button } from '@/components/ui/Button';
@@ -17,7 +17,7 @@ export function SessionExpiredPage() {
           Session expired
         </h2>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          For your security, MidasCore sessions expire automatically and tokens are held only in
+          For your security, Finoryx sessions expire automatically and tokens are held only in
           memory. Sign in again to continue.
         </p>
         <div className="mt-6">

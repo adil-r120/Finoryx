@@ -69,7 +69,7 @@ export function ChatMessage({ message, privacyHidden }: ChatMessageProps) {
       <div className="min-w-0 max-w-[90%] flex-1 rounded-2xl rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 shadow-sm dark:bg-[var(--bg-elevated)]">
         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[var(--text-primary)]">Midas AI</span>
+            <span className="text-xs font-semibold text-[var(--text-primary)]">Finoryx AI</span>
             <ResponseSourceBadge responseMode={message.responseMode} />
           </div>
           <time

@@ -31,7 +31,7 @@ export function AssistantHeader({
         <MidasAiIcon className="h-4 w-4" />
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h2 className="truncate text-sm font-bold text-[var(--text-primary)]">Midas AI</h2>
+            <h2 className="truncate text-sm font-bold text-[var(--text-primary)]">Finoryx AI</h2>
           </div>
           <AssistantStatus
             status={status}
