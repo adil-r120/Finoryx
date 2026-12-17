@@ -55,6 +55,7 @@ export function DashboardLayout({ title, breadcrumb, children }: DashboardLayout
 
       <Sidebar
         role={user.role}
+        privileges={user.privileges}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
         onLogout={handleLogout}
@@ -63,6 +64,7 @@ export function DashboardLayout({ title, breadcrumb, children }: DashboardLayout
       <MobileNavigation
         open={mobileMenuOpen}
         role={user.role}
+        privileges={user.privileges}
         onClose={() => setMobileMenuOpen(false)}
         onLogout={handleLogout}
       />

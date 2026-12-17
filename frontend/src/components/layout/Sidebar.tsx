@@ -1,19 +1,20 @@
 import { ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
 import { MidasCoreLogo } from '@/assets/logo/MidasCoreLogo';
-import { ROLE_NAVIGATION } from '@/config/navigation';
+import { getFilteredNavigation } from '@/config/navigation';
 import type { UserRole } from '@/types/auth';
 import { SidebarItem } from './SidebarItem';
 import { cn } from '@/utils/classNames';
 
 interface SidebarProps {
   role: UserRole;
+  privileges?: string[];
   collapsed: boolean;
   onToggleCollapse: () => void;
   onLogout: () => void;
 }
 
-export function Sidebar({ role, collapsed, onToggleCollapse, onLogout }: SidebarProps) {
-  const groups = ROLE_NAVIGATION[role] ?? [];
+export function Sidebar({ role, privileges, collapsed, onToggleCollapse, onLogout }: SidebarProps) {
+  const groups = getFilteredNavigation(role, privileges);
 
   return (
     <aside
@@ -29,13 +30,13 @@ export function Sidebar({ role, collapsed, onToggleCollapse, onLogout }: Sidebar
           collapsed ? 'justify-center' : 'justify-between'
         )}
       >
-        <MidasCoreLogo collapsed={collapsed} inverted />
+        <MidasCoreLogo collapsed={collapsed} />
         {!collapsed && (
           <button
             type="button"
             onClick={onToggleCollapse}
             aria-label="Collapse sidebar"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-sidebar-muted)] transition-colors hover:bg-[var(--bg-sidebar-hover)] hover:text-[var(--text-sidebar-hover)]"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -48,7 +49,7 @@ export function Sidebar({ role, collapsed, onToggleCollapse, onLogout }: Sidebar
             type="button"
             onClick={onToggleCollapse}
             aria-label="Expand sidebar"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-sidebar-muted)] transition-colors hover:bg-[var(--bg-sidebar-hover)] hover:text-[var(--text-sidebar-hover)]"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -59,7 +60,7 @@ export function Sidebar({ role, collapsed, onToggleCollapse, onLogout }: Sidebar
         {groups.map((group) => (
           <div key={group.id} className="space-y-1">
             {!collapsed && (
-              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-sidebar-muted)]">
                 {group.label}
               </p>
             )}
@@ -78,7 +79,7 @@ export function Sidebar({ role, collapsed, onToggleCollapse, onLogout }: Sidebar
           onClick={onLogout}
           title={collapsed ? 'Sign out' : undefined}
           className={cn(
-            'flex min-h-[42px] w-full items-center rounded-[10px] px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white',
+            'flex min-h-[42px] w-full items-center rounded-[10px] px-3 py-2 text-sm font-medium text-[var(--text-sidebar)] transition-colors hover:bg-[var(--bg-sidebar-hover)] hover:text-[var(--text-sidebar-hover)]',
             collapsed ? 'justify-center' : 'gap-3'
           )}
         >

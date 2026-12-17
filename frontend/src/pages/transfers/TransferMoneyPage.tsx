@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { Check } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card } from '@/components/ui/Card';
@@ -112,17 +113,46 @@ export function TransferMoneyPage() {
       />
 
       <div className="mx-auto max-w-xl">
-        <div className="mb-5 flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)]">
-          <span className={step === 'ENTER' ? 'text-[var(--accent-emerald)]' : ''}>
-            1. Enter Details
-          </span>
-          <span className={step === 'REVIEW' ? 'text-[var(--accent-emerald)]' : ''}>
-            2. Review Transfer
-          </span>
-          <span className={step === 'RESULT' ? 'text-[var(--accent-emerald)]' : ''}>
-            3. Confirmation
-          </span>
-        </div>
+        <nav aria-label="Transfer progress" className="mb-6">
+          <ol className="grid grid-cols-3 gap-2">
+            {(
+              [
+                { key: 'ENTER', num: 1, label: 'Enter Details' },
+                { key: 'REVIEW', num: 2, label: 'Review Transfer' },
+                { key: 'RESULT', num: 3, label: 'Confirmation' },
+              ] as const
+            ).map((item, idx) => {
+              const currentIdx = step === 'ENTER' ? 0 : step === 'REVIEW' ? 1 : 2;
+              const isCompleted = idx < currentIdx;
+              const isActive = idx === currentIdx;
+              return (
+                <li
+                  key={item.key}
+                  className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                    isActive
+                      ? 'border-[var(--accent-emerald)]/40 bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]'
+                      : isCompleted
+                        ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                      isActive
+                        ? 'bg-[var(--accent-emerald)] text-white'
+                        : isCompleted
+                          ? 'bg-[var(--status-positive-soft)] text-[var(--status-positive)]'
+                          : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {isCompleted ? <Check className="h-3 w-3" aria-hidden="true" /> : item.num}
+                  </span>
+                  <span className="truncate">{item.label}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
 
         <Card>
           {step === 'ENTER' && (

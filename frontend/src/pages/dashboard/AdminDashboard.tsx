@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { CheckCircle2, Eye, EyeOff, IndianRupee, ShieldAlert, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, IndianRupee, ShieldAlert, Users } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { DateRangeFilter } from '@/components/dashboard/DateRangeFilter';
@@ -10,8 +11,8 @@ import { TransactionStatusChart } from '@/components/charts/TransactionStatusCha
 import { RecentTransactions } from '@/components/transactions/RecentTransactions';
 import { TransactionDetailsDrawer } from '@/components/transactions/TransactionDetailsDrawer';
 import { BusinessInsightsPanel } from '@/components/analytics/BusinessInsightsPanel';
-import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { usePrivacyMode } from '@/hooks/usePrivacyMode';
 import { useBusinessInsights, useFinancialOverview } from '@/hooks/useFinancialOverview';
@@ -25,7 +26,7 @@ import type { TransactionRecordDto } from '@/types/transaction';
 
 export function AdminDashboard() {
   const { user } = useAuth();
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
   const [preset, setPreset] = useState<DatePreset>('30d');
   const [selectedTx, setSelectedTx] = useState<TransactionRecordDto | null>(null);
 
@@ -59,14 +60,12 @@ export function AdminDashboard() {
         actions={
           <>
             <DateRangeFilter value={preset} onChange={setPreset} />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={togglePrivacy}
-              leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            >
-              {hidden ? 'Reveal' : 'Hide'}
-            </Button>
+            <Link to="/fraud-monitoring">
+              <Button variant="outline" size="sm">
+                <span>Fraud Monitoring</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </Link>
           </>
         }
       />
@@ -119,14 +118,14 @@ export function AdminDashboard() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <TransactionTrendChart
             data={trendsQuery.data?.data ?? []}
             isLoading={trendsQuery.isLoading}
             hidden={hidden}
           />
         </div>
-        <div className="lg:col-span-4">
+        <div className="min-w-0 lg:col-span-4">
           <TransactionStatusChart status={statusQuery.data} isLoading={statusQuery.isLoading} />
         </div>
       </div>

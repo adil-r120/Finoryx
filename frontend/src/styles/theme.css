@@ -2,19 +2,21 @@
   --bg-app: #f8fafc;
   --bg-surface: #ffffff;
   --bg-elevated: #f1f5f9;
-  --bg-sidebar: #0f172a;
-  --bg-sidebar-hover: #1e293b;
-  --bg-sidebar-active: rgba(52, 211, 153, 0.14);
+  --bg-sidebar: #ffffff;
+  --bg-sidebar-hover: #f1f5f9;
+  --bg-sidebar-active: rgba(5, 150, 105, 0.12);
 
   --text-primary: #0f172a;
   --text-secondary: #64748b;
   --text-inverse: #f8fafc;
-  --text-sidebar: #cbd5e1;
-  --text-sidebar-muted: #94a3b8;
+  --text-sidebar: #334155;
+  --text-sidebar-active: #059669;
+  --text-sidebar-hover: #0f172a;
+  --text-sidebar-muted: #64748b;
 
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
-  --border-sidebar: #1e293b;
+  --border-sidebar: #e2e8f0;
 
   --accent-emerald: #059669;
   --accent-emerald-hover: #047857;
@@ -53,6 +55,8 @@
   --text-secondary: #a1aec0;
   --text-inverse: #090f1c;
   --text-sidebar: #cbd5e1;
+  --text-sidebar-active: #34d399;
+  --text-sidebar-hover: #ffffff;
   --text-sidebar-muted: #7c8ca6;
 
   --border-subtle: #263449;

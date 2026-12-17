@@ -143,7 +143,9 @@ class AuthControllerTest {
 
         mockMvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.username").value("active_user"));
+                .andExpect(jsonPath("$.username").value("active_user"))
+                .andExpect(jsonPath("$.privileges").isArray())
+                .andExpect(jsonPath("$.privileges[0]").value("OWN_ACCOUNT_VIEW"));
 
         // Change password invalidates existing token
         mockMvc.perform(put("/api/profile/password")
@@ -172,5 +174,40 @@ class AuthControllerTest {
                 .andExpect(status().isUnauthorized());
 
         assertTrue(securityAuditRepository.count() >= 5);
+    }
+
+    @Test
+    void refreshCookie_restoresSessionAndLogoutClearsCookie() throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                new RegisterRequest("refresh_user", "refresh_user@example.com", "RefreshPass123!", "RefreshPass123!"))))
+                .andExpect(status().isCreated());
+
+        MvcResult loginRes = mockMvc.perform(post("/api/auth/login")
+                        .with(r -> { r.setRemoteAddr("10.0.0.3"); return r; })
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new LoginRequest("refresh_user", "RefreshPass123!"))))
+                .andExpect(status().isOk())
+                .andExpect(cookie().exists("midascore_session"))
+                .andExpect(cookie().httpOnly("midascore_session", true))
+                .andReturn();
+
+        var sessionCookie = loginRes.getResponse().getCookie("midascore_session");
+
+        mockMvc.perform(post("/api/auth/refresh"))
+                .andExpect(status().isUnauthorized());
+
+        MvcResult refreshRes = mockMvc.perform(post("/api/auth/refresh").cookie(sessionCookie))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").isNotEmpty())
+                .andExpect(cookie().exists("midascore_session"))
+                .andReturn();
+
+        String refreshedToken = objectMapper.readTree(refreshRes.getResponse().getContentAsString()).get("accessToken").asText();
+
+        mockMvc.perform(post("/api/auth/logout").header("Authorization", "Bearer " + refreshedToken))
+                .andExpect(status().isOk())
+                .andExpect(cookie().maxAge("midascore_session", 0));
     }
 }

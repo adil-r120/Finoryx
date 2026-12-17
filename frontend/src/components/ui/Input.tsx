@@ -17,7 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const helperId = `${inputId}-helper`;
 
     return (
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 w-full flex-col gap-1.5">
         {label && (
           <label
             htmlFor={inputId}
@@ -27,7 +27,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
 
-        <div className="relative flex items-center">
+        <div className="relative flex min-w-0 w-full items-center">
           {leftIcon && (
             <span
               className="pointer-events-none absolute left-3.5 flex items-center text-[var(--text-secondary)]"

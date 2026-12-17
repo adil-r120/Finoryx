@@ -5,11 +5,8 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   CheckCircle2,
-  Eye,
-  EyeOff,
   Gift,
   IndianRupee,
-  Sparkles,
 } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
@@ -21,11 +18,9 @@ import { TransactionBehaviourCharts } from '@/components/analytics/TransactionBe
 import { TransactionPerformance } from '@/components/analytics/TransactionPerformance';
 import { TransactionTrendChart } from '@/components/charts/TransactionTrendChart';
 import { CashFlowChart } from '@/components/charts/CashFlowChart';
-import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { ReportDownloadMenu } from '@/components/common/ReportDownloadMenu';
 import { useAuth } from '@/hooks/useAuth';
-import { useOptionalAssistant } from '@/hooks/useAssistant';
 import { usePrivacyMode } from '@/hooks/usePrivacyMode';
 import {
   useBusinessInsights,
@@ -46,8 +41,7 @@ import { downloadPlatformFinancialReportPdf } from '@/utils/exportPdf';
 
 export function FinancialAnalyticsPage() {
   const { user } = useAuth();
-  const assistant = useOptionalAssistant();
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
   const [preset, setPreset] = useState<AnalyticsPreset>('30d');
   const [customStart, setCustomStart] = useState('');
   const [customEnd, setCustomEnd] = useState('');
@@ -133,51 +127,24 @@ export function FinancialAnalyticsPage() {
         greeting="Financial Analytics"
         subtitle={`${range.label} (${range.startDate} to ${range.endDate}, Asia/Kolkata)`}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            {assistant && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                leftIcon={<Sparkles className="h-4 w-4" />}
-                onClick={() =>
-                  assistant.openAssistant(
-                    isCustomer
-                      ? "Summarize this month's activity."
-                      : 'Compare monthly financial performance.'
-                  )
-                }
-              >
-                Explain these trends
-              </Button>
-            )}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={togglePrivacy}
-              leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            >
-              {hidden ? 'Reveal' : 'Hide'}
-            </Button>
-            {isPlatformRole && businessOverviewQuery.data && (
-              <ReportDownloadMenu
-                label="Download Report"
-                privacyHidden={hidden}
-                onDownloadCsv={() => handleExport()}
-                onDownloadPdf={async () => {
-                  if (!businessOverviewQuery.data) return;
-                  await downloadPlatformFinancialReportPdf({
-                    overview: businessOverviewQuery.data,
-                    comparison: comparisonQuery.data,
-                    patterns: patternsQuery.data,
-                    customerInsights: customerInsightsQuery.data,
-                    segments: segmentsQuery.data?.segments ?? [],
-                    businessInsights: businessInsightsQuery.data,
-                  });
-                }}
-              />
-            )}
-          </div>
+          isPlatformRole && businessOverviewQuery.data ? (
+            <ReportDownloadMenu
+              label="Download Report"
+              privacyHidden={hidden}
+              onDownloadCsv={() => handleExport()}
+              onDownloadPdf={async () => {
+                if (!businessOverviewQuery.data) return;
+                await downloadPlatformFinancialReportPdf({
+                  overview: businessOverviewQuery.data,
+                  comparison: comparisonQuery.data,
+                  patterns: patternsQuery.data,
+                  customerInsights: customerInsightsQuery.data,
+                  segments: segmentsQuery.data?.segments ?? [],
+                  businessInsights: businessInsightsQuery.data,
+                });
+              }}
+            />
+          ) : undefined
         }
       />
 
@@ -216,7 +183,7 @@ export function FinancialAnalyticsPage() {
                 Please try refreshing in a moment.
               </Alert>
             )}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
               <FinancialSummaryCard
                 label="Total Money Received"
                 value={formatCurrency(cp?.totalIncoming ?? 0, hidden)}
@@ -269,7 +236,7 @@ export function FinancialAnalyticsPage() {
                 Please check backend connectivity and try again.
               </Alert>
             )}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
               <FinancialSummaryCard
                 label="Total Transaction Value"
                 value={formatCurrency(ov?.totalTransactionValue ?? 0, hidden)}
@@ -307,14 +274,14 @@ export function FinancialAnalyticsPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-8">
+              <div className="min-w-0 lg:col-span-8">
                 <TransactionTrendChart
                   data={trendsQuery.data?.data ?? []}
                   isLoading={trendsQuery.isLoading}
                   hidden={hidden}
                 />
               </div>
-              <div className="lg:col-span-4">
+              <div className="min-w-0 lg:col-span-4">
                 <FinancialComparisonPanel
                   comparison={comparisonQuery.data}
                   isLoading={comparisonQuery.isLoading}

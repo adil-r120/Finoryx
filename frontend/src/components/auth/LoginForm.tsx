@@ -51,13 +51,13 @@ export function LoginForm({
       initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22 }}
-      className="w-full max-w-[420px]"
+      className="w-full max-w-[410px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-card)] backdrop-blur-md sm:p-7"
     >
-      <div className="mb-7">
-        <h2 className="text-[28px] font-bold tracking-tight text-[var(--text-primary)]">
+      <div className="mb-5">
+        <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
           Welcome back
         </h2>
-        <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
           Sign in to your MidasCore account.
         </p>
       </div>

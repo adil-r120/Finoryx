@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Card } from '@/components/ui/Card';
@@ -56,6 +56,18 @@ export function CustomerDirectoryPage() {
   const safePage = Math.min(page, totalPages);
   const items = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
 
+  const summary = useMemo(() => {
+    let totalBalance = 0;
+    let activeCount = 0;
+    for (const u of filtered) {
+      totalBalance += Number(u.balance ?? 0);
+      if ((activityById.get(u.id)?.txCount ?? 0) > 0) {
+        activeCount += 1;
+      }
+    }
+    return { total: filtered.length, totalBalance, activeCount };
+  }, [filtered, activityById]);
+
   return (
     <DashboardLayout title="Customer 360" breadcrumb="Customer Directory">
       <DashboardHeader
@@ -64,17 +76,61 @@ export function CustomerDirectoryPage() {
       />
 
       <div className="space-y-5">
-        <div className="max-w-md">
-          <Input
-            label="Search Customer Reference"
-            placeholder="Account ref (e.g. MC-••••-0001) or name"
-            leftIcon={<Search className="h-4 w-4" />}
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
-            }}
-          />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Matching Accounts
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--text-primary)]">
+              {summary.total}
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Active in Period
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--status-positive)]">
+              {summary.activeCount}
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Aggregate Balance
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--text-primary)]">
+              {formatCurrency(summary.totalBalance, hidden)}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-end gap-3 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+          <div className="min-w-0 flex-1 sm:max-w-md">
+            <Input
+              label="Search Customer Reference"
+              placeholder="Account ref (e.g. MC-••••-0001) or name"
+              leftIcon={<Search className="h-4 w-4" />}
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+          {search.trim() !== '' && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="md"
+              onClick={() => {
+                setSearch('');
+                setPage(1);
+              }}
+              leftIcon={<X className="h-4 w-4" />}
+              className="h-11 shrink-0"
+            >
+              Clear
+            </Button>
+          )}
         </div>
 
         <Card title="Financial Accounts" description={`${filtered.length} matching accounts`}>
@@ -123,7 +179,7 @@ export function CustomerDirectoryPage() {
                           <td className="py-3 text-right">
                             <Link
                               to={`/customers/${u.id}`}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-emerald)] hover:underline"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-emerald)] transition-colors hover:border-[var(--accent-emerald)]/40 hover:bg-[var(--accent-emerald-soft)]"
                             >
                               <span>View 360</span>
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

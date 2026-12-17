@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff, ShieldCheck, Sparkles } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Card } from '@/components/ui/Card';
@@ -8,52 +8,57 @@ import { Alert } from '@/components/ui/Alert';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { RiskLevelBadge } from '@/components/fraud/RiskLevelBadge';
 import { PredictionStatusBadge } from '@/components/fraud/PredictionStatusBadge';
-import { useOptionalAssistant } from '@/hooks/useAssistant';
 import { usePrivacyMode } from '@/hooks/usePrivacyMode';
 import { useMyRiskAlerts } from '@/hooks/useFraudAnalytics';
 import { formatCurrency } from '@/utils/formatCurrency';
 import { formatDateTime } from '@/utils/formatDate';
 
 export function MyRiskAlertsPage() {
-  const assistant = useOptionalAssistant();
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
   const [page, setPage] = useState(0);
   const alertsQuery = useMyRiskAlerts(page, 15);
 
   const alerts = alertsQuery.data?.content ?? [];
   const totalPages = alertsQuery.data?.totalPages ?? 1;
+  const totalAlerts = alertsQuery.data?.totalElements ?? alerts.length;
+  const elevatedCount = alerts.filter(
+    (a) => a.riskLevel === 'HIGH' || a.riskLevel === 'CRITICAL'
+  ).length;
 
   return (
     <DashboardLayout title="Risk Alerts" breadcrumb="Account Monitoring">
       <DashboardHeader
         greeting="My Risk Alerts"
         subtitle="Personal transaction alerts flagged for review by automated monitoring."
-        actions={
-          <div className="flex flex-wrap items-center gap-2">
-            {assistant && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                leftIcon={<Sparkles className="h-4 w-4" />}
-                onClick={() => assistant.openAssistant('Explain my risk alerts.')}
-              >
-                Explain my alerts
-              </Button>
-            )}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={togglePrivacy}
-              leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            >
-              {hidden ? 'Reveal' : 'Hide'}
-            </Button>
-          </div>
-        }
       />
 
       <div className="space-y-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Flagged Alerts
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--text-primary)]">
+              {totalAlerts}
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              High / Critical
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--status-warning)]">
+              {elevatedCount}
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Monitoring Mode
+            </p>
+            <p className="mt-1 text-xl font-bold text-[var(--accent-emerald)]">
+              Non-Blocking
+            </p>
+          </div>
+        </div>
         <Alert variant="info" title="Monitoring Notice">
           Automated monitoring flags unusual patterns for review. A flagged transaction does not
           confirm fraudulent activity, and your account transfers remain unaffected.

@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Activity, Eye, EyeOff, IndianRupee, ShieldAlert, TrendingUp } from 'lucide-react';
+import { Activity, ArrowRight, IndianRupee, ShieldAlert, TrendingUp } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { DateRangeFilter } from '@/components/dashboard/DateRangeFilter';
@@ -8,7 +9,7 @@ import { FinancialSummaryCard } from '@/components/dashboard/FinancialSummaryCar
 import { TransactionTrendChart } from '@/components/charts/TransactionTrendChart';
 import { TransactionStatusChart } from '@/components/charts/TransactionStatusChart';
 import { BusinessInsightsPanel } from '@/components/analytics/BusinessInsightsPanel';
-import { Card } from '@/components/ui/Card';
+import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { usePrivacyMode } from '@/hooks/usePrivacyMode';
@@ -20,7 +21,7 @@ import type { DatePreset } from '@/types/account';
 
 export function AnalystDashboard() {
   const { user } = useAuth();
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
   const [preset, setPreset] = useState<DatePreset>('30d');
 
   const range = resolveDatePreset(preset);
@@ -57,14 +58,12 @@ export function AnalystDashboard() {
         actions={
           <>
             <DateRangeFilter value={preset} onChange={setPreset} />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={togglePrivacy}
-              leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            >
-              {hidden ? 'Reveal' : 'Hide'}
-            </Button>
+            <Link to="/fraud-monitoring">
+              <Button variant="outline" size="sm">
+                <span>Fraud Analytics</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </Link>
           </>
         }
       />
@@ -141,13 +140,11 @@ export function AnalystDashboard() {
       </div>
 
       <div className="mt-6">
-        <Card title="Aggregate Scope Notice" description="Privacy-preserving analytical boundaries">
-          <p className="text-sm text-[var(--text-secondary)]">
-            Analyst access provides aggregate transaction volume, trends, period comparisons, and
-            monitoring-only fraud metrics without exposing individual customer transfers or personal
-            account balances.
-          </p>
-        </Card>
+        <Alert variant="info" title="Aggregate Scope Notice">
+          Analyst access provides aggregate transaction volume, trends, period comparisons, and
+          monitoring-only fraud metrics without exposing individual customer transfers or personal
+          account balances.
+        </Alert>
       </div>
     </DashboardLayout>
   );

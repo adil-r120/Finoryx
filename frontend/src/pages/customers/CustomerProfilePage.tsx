@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Activity, ArrowDownLeft, ArrowUpRight, Eye, EyeOff, Gift, Wallet } from 'lucide-react';
+import { Activity, ArrowDownLeft, ArrowUpRight, Gift, Wallet } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FinancialSummaryCard } from '@/components/dashboard/FinancialSummaryCard';
@@ -28,7 +27,7 @@ type ProfileTab = 'overview' | 'activity' | 'risk';
 export function CustomerProfilePage() {
   const { user } = useAuth();
   const { userId: paramId } = useParams<{ userId?: string }>();
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
 
   const [tab, setTab] = useState<ProfileTab>('overview');
   const [preset, setPreset] = useState<AnalyticsPreset>('30d');
@@ -83,15 +82,6 @@ export function CustomerProfilePage() {
               </p>
             </div>
           </div>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={togglePrivacy}
-            leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-          >
-            {hidden ? 'Reveal' : 'Hide'}
-          </Button>
         </div>
 
         <AnalyticsFilters
@@ -120,7 +110,7 @@ export function CustomerProfilePage() {
           </Alert>
         )}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <FinancialSummaryCard
             label="Current Balance"
             value={formatCurrency(p?.currentBalance ?? 0, hidden)}
@@ -160,7 +150,11 @@ export function CustomerProfilePage() {
           />
         </div>
 
-        <div role="tablist" aria-label="Customer 360 sections" className="flex gap-2 border-b border-[var(--border-subtle)] pb-2">
+        <div
+          role="tablist"
+          aria-label="Customer 360 sections"
+          className="inline-flex flex-wrap gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-1"
+        >
           {(
             [
               { id: 'overview', label: 'Overview' },
@@ -175,10 +169,10 @@ export function CustomerProfilePage() {
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
               className={cn(
-                'rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
+                'rounded-lg px-4 py-2 text-sm font-semibold transition-all',
                 tab === t.id
-                  ? 'bg-[#0F172A] text-white dark:bg-[#059669]'
-                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               )}
             >
               {t.label}
@@ -191,50 +185,50 @@ export function CustomerProfilePage() {
             {profileQuery.isLoading ? (
               <Skeleton className="h-36 w-full" />
             ) : (
-              <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Total Transactions</dt>
-                  <dd className="tabular-nums mt-1 font-bold text-[var(--text-primary)]">{p?.transactionCount ?? 0}</dd>
+              <dl className="grid grid-cols-1 gap-3.5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Total Transactions</dt>
+                  <dd className="tabular-nums mt-1 text-base font-bold text-[var(--text-primary)]">{p?.transactionCount ?? 0}</dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Sent / Received</dt>
-                  <dd className="tabular-nums mt-1 font-semibold text-[var(--text-primary)]">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Sent / Received</dt>
+                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">
                     {p?.sentTransactionCount ?? 0} / {p?.receivedTransactionCount ?? 0}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Active Days</dt>
-                  <dd className="tabular-nums mt-1 font-semibold text-[var(--text-primary)]">{p?.activeDays ?? 0}</dd>
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Active Days</dt>
+                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">{p?.activeDays ?? 0}</dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Most Active Hour (UTC)</dt>
-                  <dd className="tabular-nums mt-1 font-semibold text-[var(--text-primary)]">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Most Active Hour (UTC)</dt>
+                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">
                     {p?.mostActiveHourUtc !== null && p?.mostActiveHourUtc !== undefined
                       ? `${String(p.mostActiveHourUtc).padStart(2, '0')}:00`
                       : 'N/A'}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Average Outgoing</dt>
-                  <dd className="tabular-nums mt-1 font-semibold text-[var(--text-primary)]">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Average Outgoing</dt>
+                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">
                     {formatCurrency(p?.averageOutgoingAmount ?? 0, hidden)}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Largest Outgoing</dt>
-                  <dd className="tabular-nums mt-1 font-semibold text-[var(--text-primary)]">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Largest Outgoing</dt>
+                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">
                     {formatCurrency(p?.largestOutgoingTransaction ?? 0, hidden)}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Largest Incoming</dt>
-                  <dd className="tabular-nums mt-1 font-semibold text-[var(--text-primary)]">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Largest Incoming</dt>
+                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">
                     {formatCurrency(p?.largestIncomingTransaction ?? 0, hidden)}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-[var(--text-secondary)]">Last Settled Transfer</dt>
-                  <dd className="mt-1 text-[var(--text-primary)]">{formatDateTime(p?.lastSuccessfulTransactionAt)}</dd>
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+                  <dt className="text-xs font-medium text-[var(--text-secondary)]">Last Settled Transfer</dt>
+                  <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">{formatDateTime(p?.lastSuccessfulTransactionAt)}</dd>
                 </div>
               </dl>
             )}

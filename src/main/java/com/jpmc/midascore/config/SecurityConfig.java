@@ -61,7 +61,7 @@ public class SecurityConfig {
                         .cacheControl(cache -> {}))
                 .authorizeHttpRequests(auth -> auth
                         // Public authentication endpoints & static dashboard shell
-                        .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/refresh").permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/index.html", "/favicon.ico").permitAll()
 
                         // Authenticated user profile & logout

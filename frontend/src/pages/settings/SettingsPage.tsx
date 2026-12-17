@@ -1,5 +1,5 @@
-import { LogOut, ShieldCheck } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Cpu, LogOut, ShieldCheck } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Card } from '@/components/ui/Card';
@@ -59,7 +59,7 @@ export function SettingsPage() {
             </Card>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="space-y-6 lg:col-span-6">
             <Card
               title="Security"
               description="Account status and password management"
@@ -87,6 +87,26 @@ export function SettingsPage() {
                 <ChangePasswordForm />
               </div>
             </Card>
+
+            {(user.role === 'ADMIN' || user.role === 'ANALYST') && (
+              <Card
+                title="ML Model Performance"
+                description="Inspect offline Random Forest benchmark evaluations and version comparisons"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)]">
+                    <Cpu className="h-4 w-4 text-[var(--accent-emerald)]" aria-hidden="true" />
+                    <span>RandomForestClassifier (v1.0.0 &amp; v1.1.0)</span>
+                  </div>
+                  <Link to="/model-performance">
+                    <Button variant="outline" size="sm">
+                      <span>Open Model Performance</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Button>
+                  </Link>
+                </div>
+              </Card>
+            )}
           </div>
         </div>
       </div>

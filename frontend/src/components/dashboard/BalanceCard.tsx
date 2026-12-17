@@ -26,7 +26,7 @@ export function BalanceCard({
   return (
     <section
       aria-label="Available balance"
-      className="relative flex flex-col justify-between overflow-hidden rounded-[16px] bg-[#0F172A] p-5 text-white shadow-[var(--shadow-card)] dark:border dark:border-[#263449] dark:bg-[#111C2E]"
+      className="relative flex flex-col justify-between overflow-hidden rounded-[16px] border border-slate-800/80 bg-gradient-to-br from-[#0F172A] via-[#0F172A] to-[#0B221E] p-5 text-white shadow-[var(--shadow-card)] dark:border-[#263449] dark:from-[#111C2E] dark:via-[#111C2E] dark:to-[#0D2322]"
     >
       <div
         aria-hidden="true"

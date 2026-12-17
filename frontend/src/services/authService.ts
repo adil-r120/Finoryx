@@ -3,7 +3,16 @@ import type { LoginPayload, LoginResponse, RegisterPayload, UserProfile } from '
 
 export const authService = {
   async login(payload: LoginPayload): Promise<LoginResponse> {
-    const { data } = await apiClient.post<LoginResponse>('/auth/login', payload);
+    const { data } = await apiClient.post<LoginResponse>('/auth/login', payload, {
+      withCredentials: true,
+    });
+    return data;
+  },
+
+  async refresh(): Promise<LoginResponse> {
+    const { data } = await apiClient.post<LoginResponse>('/auth/refresh', undefined, {
+      withCredentials: true,
+    });
     return data;
   },
 
@@ -13,7 +22,7 @@ export const authService = {
   },
 
   async logout(): Promise<void> {
-    await apiClient.post('/auth/logout');
+    await apiClient.post('/auth/logout', undefined, { withCredentials: true });
   },
 
   async getCurrentUser(): Promise<UserProfile> {

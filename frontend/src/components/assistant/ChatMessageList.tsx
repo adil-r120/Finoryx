@@ -44,11 +44,11 @@ export function ChatMessageList({
   const latestAssistant = [...messages].reverse().find((m) => m.role === 'ASSISTANT');
 
   return (
-    <div className="relative flex-1 overflow-hidden">
+    <div className="relative min-h-0 flex-1 overflow-hidden">
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="h-full space-y-4 overflow-y-auto px-4 py-4"
+        className="sidebar-scroll h-full space-y-4 overflow-y-auto px-4 py-4"
       >
         {messages.map((msg) => (
           <ChatMessage key={msg.id} message={msg} privacyHidden={privacyHidden} />

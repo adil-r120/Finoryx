@@ -90,10 +90,9 @@ describe('TransactionsPage', () => {
     expect(await screen.findByRole('dialog', { name: /transaction details/i })).toBeInTheDocument();
     expect(screen.getByText('Insufficient balance')).toBeInTheDocument();
 
-    // Privacy mode disables report export and warns user
     await user.click(screen.getByRole('button', { name: /close/i }));
-    await user.click(screen.getByRole('button', { name: /hide/i }));
-    expect(await screen.findByText('Privacy Mode Active')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /download report/i })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /summarize recent transfers/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /reveal|hide/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /download report/i })).toBeEnabled();
   });
 });

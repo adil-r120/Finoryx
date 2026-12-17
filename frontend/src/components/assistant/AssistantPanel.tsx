@@ -62,7 +62,7 @@ export function AssistantPanel() {
       role="dialog"
       aria-label="Midas AI Financial Assistant"
       aria-modal="false"
-      className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[var(--bg-app)] sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(600px,calc(100vh-5rem))] sm:w-[min(420px,calc(100vw-3rem))] sm:rounded-2xl sm:border sm:border-[var(--border-subtle)] sm:shadow-2xl"
+      className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[var(--bg-app)] sm:inset-auto sm:bottom-4 sm:right-6 sm:h-[min(680px,calc(100vh-3rem))] sm:w-[min(460px,calc(100vw-3rem))] sm:rounded-2xl sm:border sm:border-[var(--border-subtle)] sm:shadow-2xl"
     >
       <AssistantHeader
         status={statusQuery.data}
@@ -75,7 +75,7 @@ export function AssistantPanel() {
       />
 
       {messages.length === 0 ? (
-        <div className="flex-1 overflow-y-auto px-4 py-3">
+        <div className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3">
           <AssistantWelcome
             role={user.role}
             backendSuggestions={suggestionsQuery.data?.suggestions}
@@ -112,9 +112,9 @@ export function AssistantPanel() {
       )}
 
       {messages.length > 0 && followUpSuggestions.length > 0 && !isSending && (
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2">
+        <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2">
           <SuggestedQuestions
-            suggestions={followUpSuggestions.slice(0, 3)}
+            suggestions={followUpSuggestions.slice(0, 2)}
             onSelect={(q) => void sendMessage(q)}
             disabled={isSending}
             compact

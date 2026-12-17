@@ -8,14 +8,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Eye, EyeOff, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { AnalyticsFilters } from '@/components/analytics/AnalyticsFilters';
 import { CustomerSegmentChart } from '@/components/charts/CustomerSegmentChart';
 import { CustomerSegmentBadge } from '@/components/customers/CustomerSegmentBadge';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { usePrivacyMode } from '@/hooks/usePrivacyMode';
@@ -28,7 +27,7 @@ import { formatSegmentLabel } from '@/utils/formatRiskScore';
 import { downloadCsvFile } from '@/utils/exportCsv';
 
 export function CustomerSegmentsPage() {
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
   const [preset, setPreset] = useState<AnalyticsPreset>('30d');
   const [customStart, setCustomStart] = useState('');
   const [customEnd, setCustomEnd] = useState('');
@@ -65,16 +64,6 @@ export function CustomerSegmentsPage() {
       <DashboardHeader
         greeting="Customer Segmentation"
         subtitle={`Activity segmentation across ${totalCustomers} accounts (${range.startDate} to ${range.endDate})`}
-        actions={
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={togglePrivacy}
-            leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-          >
-            {hidden ? 'Reveal' : 'Hide'}
-          </Button>
-        }
       />
 
       <div className="space-y-6">
@@ -113,37 +102,37 @@ export function CustomerSegmentsPage() {
         </Alert>
 
         {ci && (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-              <p className="text-xs text-[var(--text-secondary)]">Total Customers</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+              <p className="text-xs font-medium text-[var(--text-secondary)]">Total Customers</p>
               <p className="tabular-nums mt-1 text-lg font-semibold text-[var(--text-primary)]">{ci.totalCustomers}</p>
             </div>
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-              <p className="text-xs text-[var(--text-secondary)]">Active Customers</p>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+              <p className="text-xs font-medium text-[var(--text-secondary)]">Active Customers</p>
               <p className="tabular-nums mt-1 text-lg font-semibold text-[var(--status-positive)]">
                 {ci.activeCustomers} ({formatPercentage(ci.customerActivityPercentage)})
               </p>
             </div>
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-              <p className="text-xs text-[var(--text-secondary)]">Inactive / Insufficient</p>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+              <p className="text-xs font-medium text-[var(--text-secondary)]">Inactive / Insufficient</p>
               <p className="tabular-nums mt-1 text-lg font-semibold text-[var(--text-primary)]">
                 {ci.inactiveCustomers} / {ci.insufficientDataCustomers}
               </p>
             </div>
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-              <p className="text-xs text-[var(--text-secondary)]">Avg Balance</p>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+              <p className="text-xs font-medium text-[var(--text-secondary)]">Avg Balance</p>
               <p className="tabular-nums mt-1 text-lg font-semibold text-[var(--text-primary)]">
                 {formatCurrency(ci.averageCustomerBalance, hidden)}
               </p>
             </div>
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-              <p className="text-xs text-[var(--text-secondary)]">Avg Outgoing Tx</p>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+              <p className="text-xs font-medium text-[var(--text-secondary)]">Avg Outgoing Tx</p>
               <p className="tabular-nums mt-1 text-lg font-semibold text-[var(--text-primary)]">
                 {formatCurrency(ci.averageOutgoingTransactionAmount, hidden)}
               </p>
             </div>
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-              <p className="text-xs text-[var(--text-secondary)]">Avg Incoming Tx</p>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+              <p className="text-xs font-medium text-[var(--text-secondary)]">Avg Incoming Tx</p>
               <p className="tabular-nums mt-1 text-lg font-semibold text-[var(--text-primary)]">
                 {formatCurrency(ci.averageIncomingTransactionAmount, hidden)}
               </p>
@@ -158,11 +147,11 @@ export function CustomerSegmentsPage() {
         ) : (
           <>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-5">
+              <div className="min-w-0 lg:col-span-5">
                 <CustomerSegmentChart segments={segments} isLoading={segQuery.isLoading} />
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 <Card
                   title="Aggregate Value by Segment"
                   description="Settled transfer volume contributed per activity tier"

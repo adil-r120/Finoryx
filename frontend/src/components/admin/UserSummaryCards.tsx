@@ -14,7 +14,7 @@ export function UserSummaryCards({ summary, isLoading, isError }: UserSummaryCar
       <FinancialSummaryCard
         label="Total Registered Users"
         value={String(summary?.totalUsers ?? 0)}
-        subtitle={`${summary?.adminCount ?? 0} admins • ${summary?.analystCount ?? 0} analysts`}
+        subtitle={`${summary?.adminCount ?? 0} admins • ${summary?.customerCount ?? 0} customers`}
         icon={<Users className="h-4 w-4" />}
         isLoading={isLoading}
         isError={isError}

@@ -132,6 +132,34 @@ public class AuthService {
         securityAuditService.record(principal.userId(), principal.username(), "LOGOUT", "SUCCESS", "TOKEN_REVOKED");
     }
 
+    public LoginResponse refreshFromCookieToken(String rawToken) {
+        if (rawToken == null || rawToken.isBlank()) {
+            throw new BadCredentialsException("Session cookie is missing.");
+        }
+        try {
+            var jwt = jwtService.getJwtDecoder().decode(rawToken);
+            Long userId = Long.valueOf(jwt.getSubject());
+            Object tvObj = jwt.getClaim("tokenVersion");
+            Long tokenVersion = (tvObj instanceof Number n) ? n.longValue() : null;
+            AppUser user = appUserRepository.findById(userId)
+                    .orElseThrow(() -> new BadCredentialsException("Invalid session."));
+            if (!user.isEnabled() || tokenVersion == null || user.getTokenVersion() != tokenVersion) {
+                throw new BadCredentialsException("Session is no longer valid.");
+            }
+            String freshToken = jwtService.generateToken(user);
+            return new LoginResponse(
+                    freshToken,
+                    "Bearer",
+                    jwtService.getExpirationSeconds(),
+                    new UserSummary(user.getId(), user.getUsername(), user.getRole().name(), user.getFinancialAccountId())
+            );
+        } catch (BadCredentialsException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new BadCredentialsException("Session expired or invalid.");
+        }
+    }
+
     public UserProfileResponse getProfile(AuthenticatedUser principal) {
         AppUser user = appUserRepository.findById(principal.userId())
                 .orElseThrow(() -> new AccountNotFoundException("User not found."));
@@ -180,7 +208,8 @@ public class AuthService {
                 user.isEnabled(),
                 user.getFinancialAccountId(),
                 user.getCreatedAt(),
-                user.getLastLoginAt()
+                user.getLastLoginAt(),
+                user.getRole().getPrivileges()
         );
     }
 }

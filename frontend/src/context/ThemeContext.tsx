@@ -45,6 +45,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.classList.toggle('dark', resolvedTheme === 'dark');
     root.setAttribute('data-theme', resolvedTheme);
+    root.style.colorScheme = resolvedTheme;
   }, [resolvedTheme]);
 
   const setTheme = useCallback((mode: ThemeMode) => {

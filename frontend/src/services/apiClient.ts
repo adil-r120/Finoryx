@@ -46,7 +46,10 @@ apiClient.interceptors.response.use(
   (error) => {
     const status = error?.response?.status;
     const requestUrl = String(error?.config?.url ?? '');
-    const isAuthAttempt = requestUrl.includes('/auth/login') || requestUrl.includes('/auth/register');
+    const isAuthAttempt =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/register') ||
+      requestUrl.includes('/auth/refresh');
 
     if (status === 401 && !isAuthAttempt && accessTokenMemory && unauthorizedHandler) {
       unauthorizedHandler();

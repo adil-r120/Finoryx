@@ -8,6 +8,7 @@ export interface NavItemConfig {
   icon: LucideIcon;
   available: boolean;
   badgeText?: string;
+  requiredPrivilege?: string;
 }
 
 export interface NavGroupConfig {

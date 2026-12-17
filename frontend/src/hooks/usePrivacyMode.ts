@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 const PRIVACY_KEY = 'midascore-privacy';
+const PRIVACY_EVENT = 'midascore-privacy-change';
 
 export function usePrivacyMode() {
   const [hidden, setHidden] = useState<boolean>(() => {
@@ -11,6 +12,17 @@ export function usePrivacyMode() {
     }
   });
 
+  useEffect(() => {
+    const onSync = (e: Event) => {
+      const next = (e as CustomEvent<boolean>).detail;
+      if (typeof next === 'boolean') {
+        setHidden(next);
+      }
+    };
+    window.addEventListener(PRIVACY_EVENT, onSync);
+    return () => window.removeEventListener(PRIVACY_EVENT, onSync);
+  }, []);
+
   const togglePrivacy = useCallback(() => {
     setHidden((prev) => {
       const next = !prev;
@@ -19,6 +31,7 @@ export function usePrivacyMode() {
       } catch {
         // Ignore storage errors
       }
+      window.dispatchEvent(new CustomEvent(PRIVACY_EVENT, { detail: next }));
       return next;
     });
   }, []);

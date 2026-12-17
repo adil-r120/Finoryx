@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { Eye, EyeOff, Sparkles } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ReportDownloadMenu } from '@/components/common/ReportDownloadMenu';
@@ -14,12 +13,12 @@ import {
 import { TransactionTable } from '@/components/transactions/TransactionTable';
 import { TransactionDetailsDrawer } from '@/components/transactions/TransactionDetailsDrawer';
 import { useAuth } from '@/hooks/useAuth';
-import { useOptionalAssistant } from '@/hooks/useAssistant';
 import { usePrivacyMode } from '@/hooks/usePrivacyMode';
 import { useTransactions } from '@/hooks/useTransactions';
 import { transactionService } from '@/services/transactionService';
 import { downloadTransactionsCsv } from '@/utils/exportTransactions';
 import { downloadTransactionsPdf } from '@/utils/exportPdf';
+import { formatCurrency } from '@/utils/formatCurrency';
 import type { TransactionRecordDto } from '@/types/transaction';
 
 const INITIAL_FILTERS: TransactionFilterState = {
@@ -58,8 +57,7 @@ function filterTransactionRecords(
 
 export function TransactionsPage() {
   const { user } = useAuth();
-  const assistant = useOptionalAssistant();
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
   const [filters, setFilters] = useState<TransactionFilterState>(INITIAL_FILTERS);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -73,6 +71,22 @@ export function TransactionsPage() {
     () => filterTransactionRecords(txQuery.data ?? [], filters, ownedAccountId),
     [txQuery.data, filters, ownedAccountId]
   );
+
+  const summary = useMemo(() => {
+    let settledCount = 0;
+    let settledVolume = 0;
+    for (const tx of filtered) {
+      if (tx.status === 'SUCCESS') {
+        settledCount += 1;
+        settledVolume += Number(tx.amount ?? 0);
+      }
+    }
+    return {
+      total: filtered.length,
+      settledCount,
+      settledVolume,
+    };
+  }, [filtered]);
 
   const loadAllMatchingForExport = async (): Promise<TransactionRecordDto[]> => {
     if (user?.role !== 'ADMIN') {
@@ -113,65 +127,64 @@ export function TransactionsPage() {
             : 'View, filter, and export your settled and attempted transfers.'
         }
         actions={
-          <>
-            {assistant && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                leftIcon={<Sparkles className="h-4 w-4" />}
-                onClick={() =>
-                  assistant.openAssistant(
-                    user?.role === 'ADMIN'
-                      ? "Summarize today's transactions."
-                      : 'Show my recent transactions.'
-                  )
-                }
-              >
-                Summarize recent transfers
-              </Button>
-            )}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={togglePrivacy}
-              leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            >
-              {hidden ? 'Reveal' : 'Hide'}
-            </Button>
-            <ReportDownloadMenu
-              label={`Download Report (${filtered.length})`}
-              disabled={filtered.length === 0}
-              privacyHidden={hidden}
-              onFeedback={setReportFeedback}
-              onDownloadCsv={async () => {
-                const records = await loadAllMatchingForExport();
-                const dateTag = filters.startDate && filters.endDate
-                  ? `${filters.startDate}_${filters.endDate}`
-                  : new Date().toISOString().slice(0, 10);
-                downloadTransactionsCsv(records, ownedAccountId, `MidasCore_Transactions_${dateTag}.csv`);
-              }}
-              onDownloadPdf={async () => {
-                const records = await loadAllMatchingForExport();
-                const periodLabel = filters.startDate && filters.endDate
-                  ? `${filters.startDate} to ${filters.endDate}`
-                  : 'All Available Records';
-                const dateTag = filters.startDate && filters.endDate
-                  ? `${filters.startDate}_${filters.endDate}`
-                  : new Date().toISOString().slice(0, 10);
-                await downloadTransactionsPdf(
-                  records,
-                  ownedAccountId,
-                  periodLabel,
-                  `MidasCore_Transactions_${dateTag}.pdf`
-                );
-              }}
-            />
-          </>
+          <ReportDownloadMenu
+            label={`Download Report (${filtered.length})`}
+            disabled={filtered.length === 0}
+            privacyHidden={hidden}
+            onFeedback={setReportFeedback}
+            onDownloadCsv={async () => {
+              const records = await loadAllMatchingForExport();
+              const dateTag = filters.startDate && filters.endDate
+                ? `${filters.startDate}_${filters.endDate}`
+                : new Date().toISOString().slice(0, 10);
+              downloadTransactionsCsv(records, ownedAccountId, `MidasCore_Transactions_${dateTag}.csv`);
+            }}
+            onDownloadPdf={async () => {
+              const records = await loadAllMatchingForExport();
+              const periodLabel = filters.startDate && filters.endDate
+                ? `${filters.startDate} to ${filters.endDate}`
+                : 'All Available Records';
+              const dateTag = filters.startDate && filters.endDate
+                ? `${filters.startDate}_${filters.endDate}`
+                : new Date().toISOString().slice(0, 10);
+              await downloadTransactionsPdf(
+                records,
+                ownedAccountId,
+                periodLabel,
+                `MidasCore_Transactions_${dateTag}.pdf`
+              );
+            }}
+          />
         }
       />
 
       <div className="space-y-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Matching Records
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--text-primary)]">
+              {summary.total}
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Successful Transfers
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--status-positive)]">
+              {summary.settledCount}
+            </p>
+          </div>
+          <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+              Settled Volume
+            </p>
+            <p className="tabular-nums mt-1 text-xl font-bold text-[var(--text-primary)]">
+              {formatCurrency(summary.settledVolume, hidden)}
+            </p>
+          </div>
+        </div>
         {hidden && (
           <Alert variant="info" title="Privacy Mode Active">
             Financial values are currently masked. Reveal amounts before downloading PDF or CSV reports.
@@ -190,7 +203,7 @@ export function TransactionsPage() {
         />
 
         <Card
-          title="Transactions"
+          title="Transaction Ledger"
           description={`Showing ${pageItems.length} of ${filtered.length} matching records`}
         >
           {txQuery.isLoading ? (

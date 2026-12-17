@@ -16,7 +16,6 @@ import { FinancialSummaryCard } from '@/components/dashboard/FinancialSummaryCar
 import { ConfusionMatrix } from '@/components/fraud/ConfusionMatrix';
 import { ReportDownloadMenu } from '@/components/common/ReportDownloadMenu';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -180,8 +179,7 @@ export function ModelPerformancePage() {
         greeting="ML Fraud Model Performance"
         subtitle="Offline PaySim benchmark evaluation & version comparison (RandomForestClassifier)"
         actions={
-          <div className="flex items-center gap-2">
-            <Badge variant="info">Offline Evaluation</Badge>
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -260,7 +258,7 @@ export function ModelPerformancePage() {
         </Alert>
 
         <div className="flex flex-wrap items-end gap-4 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
-          <div className="flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1">
             <label htmlFor="ml-version" className="text-xs font-medium text-[var(--text-secondary)]">
               Model Version
             </label>
@@ -268,14 +266,14 @@ export function ModelPerformancePage() {
               id="ml-version"
               value={selectedVersion}
               onChange={(e) => setSelectedVersion(e.target.value)}
-              className="h-10 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
+              className="h-10 w-full min-w-0 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
             >
               <option value="1.1.0">Random Forest v1.1.0 (Threshold 0.95)</option>
               <option value="1.0.0">Random Forest v1.0.0 (Threshold 0.80)</option>
             </select>
           </div>
 
-          <div className="flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1">
             <label htmlFor="ml-split" className="text-xs font-medium text-[var(--text-secondary)]">
               Evaluation Split
             </label>
@@ -283,14 +281,14 @@ export function ModelPerformancePage() {
               id="ml-split"
               value={selectedSplit}
               onChange={(e) => setSelectedSplit(e.target.value)}
-              className="h-10 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
+              className="h-10 w-full min-w-0 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
             >
               <option value="TEST">Test Split</option>
               <option value="VALIDATION">Validation Split</option>
             </select>
           </div>
 
-          <div className="flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1">
             <label htmlFor="ml-category" className="text-xs font-medium text-[var(--text-secondary)]">
               Transaction Category
             </label>
@@ -298,7 +296,7 @@ export function ModelPerformancePage() {
               id="ml-category"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="h-10 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
+              className="h-10 w-full min-w-0 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
             >
               <option value="ALL">All Transactions</option>
               <option value="TRANSFER" disabled={evaluations.length > 0 && !isComboAvailable(selectedVersion, selectedSplit, 'TRANSFER')}>
@@ -394,7 +392,7 @@ export function ModelPerformancePage() {
             {hasPairComparison && baselineComp && candidateComp && (
               <div className="space-y-6">
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  <div className="lg:col-span-6">
+                  <div className="min-w-0 lg:col-span-6">
                     <Card
                       title="v1.0.0 vs v1.1.0 — Rate & Score Metrics"
                       description={`${selectedSplit} split • ${selectedCategory} category`}
@@ -415,7 +413,7 @@ export function ModelPerformancePage() {
                     </Card>
                   </div>
 
-                  <div className="lg:col-span-6">
+                  <div className="min-w-0 lg:col-span-6">
                     <Card
                       title="v1.0.0 vs v1.1.0 — Alert & Error Counts"
                       description="Raw transaction counts (separate scale from percentages)"

@@ -34,8 +34,8 @@ export function UserFilters({
 }: UserFiltersProps) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-sm lg:flex-row lg:items-end lg:justify-between">
-      <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="grid min-w-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="min-w-0 sm:col-span-2 lg:col-span-1">
           <label
             htmlFor="admin-user-search"
             className="mb-1 block text-xs font-medium text-[var(--text-secondary)]"
@@ -73,7 +73,6 @@ export function UserFilters({
           >
             <option value="ALL">All roles</option>
             <option value="CUSTOMER">Customer</option>
-            <option value="ANALYST">Analyst</option>
             <option value="ADMIN">Admin</option>
           </select>
         </div>

@@ -2,21 +2,22 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { LogOut, X } from 'lucide-react';
 import { MidasCoreLogo } from '@/assets/logo/MidasCoreLogo';
-import { ROLE_NAVIGATION } from '@/config/navigation';
+import { getFilteredNavigation } from '@/config/navigation';
 import type { UserRole } from '@/types/auth';
 import { SidebarItem } from './SidebarItem';
 
 interface MobileNavigationProps {
   open: boolean;
   role: UserRole;
+  privileges?: string[];
   onClose: () => void;
   onLogout: () => void;
 }
 
-export function MobileNavigation({ open, role, onClose, onLogout }: MobileNavigationProps) {
+export function MobileNavigation({ open, role, privileges, onClose, onLogout }: MobileNavigationProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const groups = ROLE_NAVIGATION[role] ?? [];
+  const groups = getFilteredNavigation(role, privileges);
 
   useEffect(() => {
     if (!open) return;
@@ -52,13 +53,13 @@ export function MobileNavigation({ open, role, onClose, onLogout }: MobileNaviga
             className="relative z-10 flex h-full w-[280px] max-w-[85vw] flex-col bg-[var(--bg-sidebar)] shadow-2xl"
           >
             <div className="flex h-16 items-center justify-between border-b border-[var(--border-sidebar)] px-4">
-              <MidasCoreLogo inverted />
+              <MidasCoreLogo />
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation menu"
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--text-sidebar-muted)] hover:bg-[var(--bg-sidebar-hover)] hover:text-[var(--text-sidebar-hover)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -67,7 +68,7 @@ export function MobileNavigation({ open, role, onClose, onLogout }: MobileNaviga
             <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
               {groups.map((group) => (
                 <div key={group.id} className="space-y-1">
-                  <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                  <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-sidebar-muted)]">
                     {group.label}
                   </p>
                   <div className="space-y-1">
@@ -91,7 +92,7 @@ export function MobileNavigation({ open, role, onClose, onLogout }: MobileNaviga
                   onClose();
                   onLogout();
                 }}
-                className="flex min-h-[44px] w-full items-center gap-3 rounded-[10px] px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="flex min-h-[44px] w-full items-center gap-3 rounded-[10px] px-3 py-2 text-sm font-medium text-[var(--text-sidebar)] hover:bg-[var(--bg-sidebar-hover)] hover:text-[var(--text-sidebar-hover)]"
               >
                 <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Sign out</span>

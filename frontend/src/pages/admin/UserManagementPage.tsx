@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Card } from '@/components/ui/Card';
+import { Badge } from '@/components/ui/Badge';
 import { Alert } from '@/components/ui/Alert';
 import { UserSummaryCards } from '@/components/admin/UserSummaryCards';
 import { UserFilters } from '@/components/admin/UserFilters';
@@ -16,6 +18,7 @@ import {
 } from '@/hooks/useAdminUsers';
 import { getErrorMessage } from '@/utils/getErrorMessage';
 import type { AdminUserDto } from '@/types/admin';
+import { ROLE_PRIVILEGES_BY_ROLE, ROLE_PRIVILEGE_LABELS, type UserRole } from '@/types/auth';
 
 export function UserManagementPage() {
   const { user: currentUser } = useAuth();
@@ -160,7 +163,7 @@ export function UserManagementPage() {
             description={`${usersQuery.data?.totalElements ?? 0} matching accounts`}
           >
             <UserTable
-              users={usersQuery.data?.content ?? []}
+              users={(usersQuery.data?.content ?? []).filter((u) => u.role !== 'ANALYST')}
               currentAdminId={currentUser?.id}
               isLoading={usersQuery.isLoading}
               page={usersQuery.data?.number ?? 0}
@@ -175,6 +178,37 @@ export function UserManagementPage() {
             />
           </Card>
         )}
+
+        <Card
+          title="Role Privileges Reference"
+          description="Configured permissions enforced per role across MidasCore"
+        >
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {(['ADMIN', 'CUSTOMER'] as UserRole[]).map((r) => (
+              <div
+                key={r}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/30 p-3.5"
+              >
+                <div className="mb-2.5 flex items-center justify-between">
+                  <Badge variant={r === 'ADMIN' ? 'warning' : 'neutral'}>
+                    {r}
+                  </Badge>
+                  <span className="text-[11px] text-[var(--text-secondary)]">
+                    {ROLE_PRIVILEGES_BY_ROLE[r].length} privileges
+                  </span>
+                </div>
+                <ul className="space-y-1.5 text-xs">
+                  {ROLE_PRIVILEGES_BY_ROLE[r].map((priv) => (
+                    <li key={priv} className="flex items-start gap-1.5 text-[var(--text-secondary)]">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669]" aria-hidden="true" />
+                      <span>{ROLE_PRIVILEGE_LABELS[priv] ?? priv}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
 
       <UserDetailsDrawer

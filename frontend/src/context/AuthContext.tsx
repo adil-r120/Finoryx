@@ -19,7 +19,7 @@ import { AuthContext, type AuthContextValue } from './authContextValue';
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(() => typeof authService.refresh === 'function');
   const [sessionExpired, setSessionExpired] = useState<boolean>(false);
   const expirationTimerRef = useRef<number | null>(null);
 
@@ -49,6 +49,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       setUnauthorizedHandler(null);
       clearExpirationTimer();
+    };
+  }, [clearAuthState, clearExpirationTimer]);
+
+  useEffect(() => {
+    if (typeof authService.refresh !== 'function') {
+      return;
+    }
+    let active = true;
+    (async () => {
+      try {
+        const refreshed = await authService.refresh();
+        if (!active) return;
+        setAccessToken(refreshed.accessToken);
+        const profile = await authService.getCurrentUser();
+        if (!active) return;
+        setUser(profile);
+        clearExpirationTimer();
+        if (refreshed.expiresIn > 0) {
+          expirationTimerRef.current = window.setTimeout(() => {
+            clearAuthState(true);
+          }, refreshed.expiresIn * 1000);
+        }
+      } catch {
+        if (active) {
+          setAccessToken(null);
+          setUser(null);
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    })();
+    return () => {
+      active = false;
     };
   }, [clearAuthState, clearExpirationTimer]);
 

@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Check, Copy, Eye, EyeOff, FileText, RefreshCw, ShieldCheck, UserCheck } from 'lucide-react';
+import { Check, Copy, Eye, EyeOff, FileText, RefreshCw } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ReportDownloadMenu } from '@/components/common/ReportDownloadMenu';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -15,7 +14,6 @@ import { analyticsService } from '@/services/analyticsService';
 import { transactionService } from '@/services/transactionService';
 import { downloadAccountStatementPdf, downloadMonthlySummaryPdf } from '@/utils/exportPdf';
 import { formatCurrency, maskAccountReference } from '@/utils/formatCurrency';
-import { formatDateTime } from '@/utils/formatDate';
 import { resolveReportingPeriod } from '@/utils/formatReportingPeriod';
 
 export function MyAccountPage() {
@@ -165,69 +163,7 @@ export function MyAccountPage() {
         </Card>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Card title="Profile Information" description="Your active MidasCore identity">
-          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                Username
-              </dt>
-              <dd className="mt-1 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
-                <UserCheck className="h-4 w-4 text-[var(--accent-emerald)]" aria-hidden="true" />
-                <span>{user.username}</span>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                Email Address
-              </dt>
-              <dd className="mt-1 truncate text-sm text-[var(--text-primary)]">{user.email}</dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                Role
-              </dt>
-              <dd className="mt-1">
-                <Badge variant="info">
-                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                  {user.role}
-                </Badge>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                Account Status
-              </dt>
-              <dd className="mt-1">
-                <Badge variant={user.enabled ? 'success' : 'danger'}>
-                  {user.enabled ? 'Active' : 'Disabled'}
-                </Badge>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                Member Since
-              </dt>
-              <dd className="mt-1 text-sm text-[var(--text-primary)]">
-                {formatDateTime(user.createdAt)}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                Last Sign-In
-              </dt>
-              <dd className="mt-1 text-sm text-[var(--text-primary)]">
-                {formatDateTime(user.lastLoginAt)}
-              </dd>
-            </div>
-          </dl>
-        </Card>
-
+      <div className="mt-6">
         <Card
           title="Financial Account"
           description={

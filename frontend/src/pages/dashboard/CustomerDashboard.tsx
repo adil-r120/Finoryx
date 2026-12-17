@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Gift, Sparkles } from 'lucide-react';
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Gift } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { DateRangeFilter } from '@/components/dashboard/DateRangeFilter';
@@ -12,7 +12,6 @@ import { RecentTransactions } from '@/components/transactions/RecentTransactions
 import { TransactionDetailsDrawer } from '@/components/transactions/TransactionDetailsDrawer';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
-import { useOptionalAssistant } from '@/hooks/useAssistant';
 import { usePrivacyMode } from '@/hooks/usePrivacyMode';
 import { useAccountBalance } from '@/hooks/useAccountBalance';
 import { useCustomerProfileAnalytics } from '@/hooks/useFinancialOverview';
@@ -25,7 +24,6 @@ import type { TransactionRecordDto } from '@/types/transaction';
 
 export function CustomerDashboard() {
   const { user } = useAuth();
-  const assistant = useOptionalAssistant();
   const { hidden, togglePrivacy } = usePrivacyMode();
   const [preset, setPreset] = useState<DatePreset>('30d');
   const [selectedTx, setSelectedTx] = useState<TransactionRecordDto | null>(null);
@@ -48,17 +46,6 @@ export function CustomerDashboard() {
         actions={
           <>
             <DateRangeFilter value={preset} onChange={setPreset} />
-            {assistant && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                leftIcon={<Sparkles className="h-4 w-4" />}
-                onClick={() => assistant.openAssistant("Summarize this month's activity.")}
-              >
-                Summarize my activity
-              </Button>
-            )}
             <Link to="/transfer">
               <Button leftIcon={<ArrowLeftRight className="h-4 w-4" />}>
                 Transfer Money

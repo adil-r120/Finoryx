@@ -1,6 +1,8 @@
-import { ChevronDown, LogOut, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, LogOut, Settings, ShieldCheck, User, UserCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Dropdown } from '@/components/ui/Dropdown';
 import { Badge } from '@/components/ui/Badge';
+import { usePrivacyMode } from '@/hooks/usePrivacyMode';
 import type { UserProfile } from '@/types/auth';
 
 interface UserMenuProps {
@@ -20,6 +22,7 @@ function getInitials(username: string): string {
 
 export function UserMenu({ user, onLogout }: UserMenuProps) {
   const initials = getInitials(user.username);
+  const { hidden, togglePrivacy } = usePrivacyMode();
 
   return (
     <Dropdown
@@ -27,22 +30,15 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
         <button
           type="button"
           onClick={toggle}
+          aria-label={`${user.username} account menu`}
+          title={user.username}
           aria-expanded={isOpen}
           aria-haspopup="menu"
-          className="flex h-10 items-center gap-2.5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-left transition-colors hover:bg-[var(--bg-elevated)]"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm transition-colors hover:border-[var(--accent-emerald)]/40 hover:bg-[var(--bg-elevated)]"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#059669]/15 text-xs font-bold text-[#059669] dark:text-[#34D399]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#059669]/15 text-xs font-bold text-[#059669] dark:text-[#34D399]">
             {initials}
           </span>
-          <div className="hidden flex-col leading-tight sm:flex">
-            <span className="max-w-[130px] truncate text-xs font-semibold text-[var(--text-primary)]">
-              {user.username}
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-              {user.role}
-            </span>
-          </div>
-          <ChevronDown className="h-3.5 w-3.5 text-[var(--text-secondary)]" aria-hidden="true" />
         </button>
       )}
     >
@@ -58,6 +54,55 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
               </Badge>
             </div>
           </div>
+
+          {user.role === 'CUSTOMER' && (
+            <Link
+              to="/account"
+              role="menuitem"
+              onClick={close}
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+            >
+              <UserCircle2 className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
+              <span>My Account</span>
+            </Link>
+          )}
+
+          <Link
+            to="/profile"
+            role="menuitem"
+            onClick={close}
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+          >
+            <User className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
+            <span>Profile</span>
+          </Link>
+
+          <Link
+            to="/settings"
+            role="menuitem"
+            onClick={close}
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+          >
+            <Settings className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
+            <span>Settings</span>
+          </Link>
+
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              togglePrivacy();
+              close();
+            }}
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+          >
+            {hidden ? (
+              <Eye className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
+            ) : (
+              <EyeOff className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
+            )}
+            <span>{hidden ? 'Reveal Amounts' : 'Hide Amounts'}</span>
+          </button>
 
           <button
             type="button"

@@ -31,8 +31,14 @@ export function TransactionFilters({
     filters.endDate !== '';
 
   return (
-    <div className="grid grid-cols-1 gap-3 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] sm:grid-cols-2 lg:grid-cols-12">
-      <div className="sm:col-span-2 lg:col-span-4">
+    <div className="grid grid-cols-1 gap-3 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-12">
+      <div
+        className={
+          showDirectionFilter
+            ? 'min-w-0 sm:col-span-2 lg:col-span-1 2xl:col-span-3'
+            : 'min-w-0 sm:col-span-2 lg:col-span-2 2xl:col-span-5'
+        }
+      >
         <Input
           label="Search"
           placeholder="Transaction ID or account ref"
@@ -42,7 +48,7 @@ export function TransactionFilters({
         />
       </div>
 
-      <div className="flex flex-col gap-1.5 lg:col-span-2">
+      <div className="flex min-w-0 flex-col gap-1.5 2xl:col-span-2">
         <label htmlFor="tx-status-filter" className="text-sm font-medium text-[var(--text-primary)]">
           Status
         </label>
@@ -52,7 +58,7 @@ export function TransactionFilters({
           onChange={(e) =>
             onChange({ ...filters, status: e.target.value as TransactionFilterState['status'] })
           }
-          className="h-11 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
+          className="h-11 w-full min-w-0 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
         >
           <option value="ALL">All statuses</option>
           <option value="SUCCESS">Successful</option>
@@ -63,7 +69,7 @@ export function TransactionFilters({
       </div>
 
       {showDirectionFilter && (
-        <div className="flex flex-col gap-1.5 lg:col-span-2">
+        <div className="flex min-w-0 flex-col gap-1.5 2xl:col-span-2">
           <label htmlFor="tx-dir-filter" className="text-sm font-medium text-[var(--text-primary)]">
             Direction
           </label>
@@ -73,7 +79,7 @@ export function TransactionFilters({
             onChange={(e) =>
               onChange({ ...filters, direction: e.target.value as TransactionFilterState['direction'] })
             }
-            className="h-11 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
+            className="h-11 w-full min-w-0 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)]"
           >
             <option value="ALL">All directions</option>
             <option value="INCOMING">Incoming</option>
@@ -82,7 +88,7 @@ export function TransactionFilters({
         </div>
       )}
 
-      <div className="lg:col-span-2">
+      <div className="min-w-0 2xl:col-span-2">
         <Input
           label="From"
           type="date"
@@ -91,8 +97,8 @@ export function TransactionFilters({
         />
       </div>
 
-      <div className="flex items-end gap-2 lg:col-span-2">
-        <div className="flex-1">
+      <div className="flex min-w-0 items-end gap-2 sm:col-span-2 lg:col-span-2 2xl:col-span-3">
+        <div className="min-w-0 flex-1">
           <Input
             label="To"
             type="date"
@@ -107,6 +113,7 @@ export function TransactionFilters({
             onClick={onClear}
             aria-label="Clear filters"
             leftIcon={<X className="h-4 w-4" />}
+            className="h-11 shrink-0"
           >
             Clear
           </Button>

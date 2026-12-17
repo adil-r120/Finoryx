@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Activity, AlertTriangle, CheckCircle2, Cpu, Eye, EyeOff, IndianRupee } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle2, IndianRupee } from 'lucide-react';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { FinancialSummaryCard } from '@/components/dashboard/FinancialSummaryCard';
@@ -11,7 +10,6 @@ import { FraudAlertsTable } from '@/components/fraud/FraudAlertsTable';
 import { FraudDetailsDrawer } from '@/components/fraud/FraudDetailsDrawer';
 import { ReportDownloadMenu } from '@/components/common/ReportDownloadMenu';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -33,7 +31,7 @@ import type { FraudPredictionDto, FraudPredictionStatusType } from '@/types/frau
 
 export function FraudMonitoringPage() {
   const { user } = useAuth();
-  const { hidden, togglePrivacy } = usePrivacyMode();
+  const { hidden } = usePrivacyMode();
 
   const [preset, setPreset] = useState<AnalyticsPreset>('30d');
   const [customStart, setCustomStart] = useState('');
@@ -95,34 +93,16 @@ export function FraudMonitoringPage() {
         greeting="Fraud Monitoring & Risk Intelligence"
         subtitle={`Non-blocking ML risk monitoring (${range.startDate} to ${range.endDate})`}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/model-performance"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-            >
-              <Cpu className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
-              Model Performance
-            </Link>
-            <Badge variant="info">ML monitoring</Badge>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={togglePrivacy}
-              leftIcon={hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            >
-              {hidden ? 'Reveal' : 'Hide'}
-            </Button>
-            <ReportDownloadMenu
-              label="Download Report"
-              disabled={!ov}
-              privacyHidden={hidden}
-              onDownloadCsv={() => handleExport()}
-              onDownloadPdf={async () => {
-                if (!ov) return;
-                await downloadFraudMonitoringReportPdf(ov, range.startDate, range.endDate);
-              }}
-            />
-          </div>
+          <ReportDownloadMenu
+            label="Download Report"
+            disabled={!ov}
+            privacyHidden={hidden}
+            onDownloadCsv={() => handleExport()}
+            onDownloadPdf={async () => {
+              if (!ov) return;
+              await downloadFraudMonitoringReportPdf(ov, range.startDate, range.endDate);
+            }}
+          />
         }
       />
 
@@ -166,7 +146,7 @@ export function FraudMonitoringPage() {
           )}
         </Alert>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <FinancialSummaryCard
             label="Eligible Transactions"
             value={String(ov?.totalEligibleTransactions ?? ov?.totalPredictions ?? 0)}
@@ -203,13 +183,13 @@ export function FraudMonitoringPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <RiskDistributionChart
               distribution={distQuery.data?.riskDistribution ?? []}
               isLoading={distQuery.isLoading}
             />
           </div>
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <FraudTrendChart
               trends={trendsQuery.data?.trends ?? []}
               isLoading={trendsQuery.isLoading}

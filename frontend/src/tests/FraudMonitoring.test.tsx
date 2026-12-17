@@ -110,7 +110,7 @@ describe('Fraud Monitoring & Customer Risk Alerts', () => {
     );
 
     await waitFor(() => expect(screen.getByText(/96\.63 \/ 100/)).toBeInTheDocument());
-    expect(screen.getByText('ML monitoring')).toBeInTheDocument();
+    expect(screen.getByText(/non-blocking ml risk monitoring/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /inspect/i }));
     expect(await screen.findByRole('dialog', { name: /risk prediction details/i })).toBeInTheDocument();
