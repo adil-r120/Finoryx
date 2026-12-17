@@ -1,4 +1,4 @@
-name: MidasCore CI Pipeline
+name: Finoryx CI Pipeline
 
 on:
   push:

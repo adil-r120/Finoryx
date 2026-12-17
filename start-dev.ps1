@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Starts the MidasCore full-stack local development environment (ML service, Incentive service, Spring Boot backend, and React Vite frontend) in one command.
+    Starts the Finoryx full-stack local development environment (ML service, Incentive service, Spring Boot backend, and React Vite frontend) in one command.
 #>
 param(
     [switch]$NoDemo,
@@ -99,7 +99,7 @@ try {
         -PassThru -NoNewWindow
 
     Write-Host ""
-    Write-Host "MidasCore is starting up!" -ForegroundColor Green
+    Write-Host "Finoryx is starting up!" -ForegroundColor Green
     Write-Host "  Frontend : http://localhost:5173"
     Write-Host "  Backend  : http://localhost:33400"
     if (-not $NoDemo) {
@@ -116,7 +116,7 @@ try {
     }
 }
 finally {
-    Write-Host "`nStopping MidasCore services..." -ForegroundColor Yellow
+    Write-Host "`nStopping Finoryx services..." -ForegroundColor Yellow
     foreach ($p in $procs) {
         if ($p -and -not $p.HasExited) {
             Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue

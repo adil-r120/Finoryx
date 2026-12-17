@@ -3,14 +3,14 @@ FROM maven:3.9-eclipse-temurin-17 AS builder
 WORKDIR /app
 
 # Cache dependencies
-COPY pom.xml .
-COPY .mvn .mvn
-COPY mvnw .
-COPY mvnw.cmd .
+COPY backend/pom.xml .
+COPY backend/.mvn .mvn
+COPY backend/mvnw .
+COPY backend/mvnw.cmd .
 RUN ./mvnw dependency:go-offline -B || true
 
 # Copy source code and build package
-COPY src ./src
+COPY backend/src ./src
 RUN ./mvnw clean package -DskipTests
 
 # Stage 2: Minimal Runtime stage

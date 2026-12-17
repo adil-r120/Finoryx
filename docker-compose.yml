@@ -39,7 +39,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # 3. MidasCore Central Transaction Processing Engine
+  # 3. Finoryx Central Transaction Processing Engine
   midas-core:
     build:
       context: .
