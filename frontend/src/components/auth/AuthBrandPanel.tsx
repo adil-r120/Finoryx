@@ -4,18 +4,18 @@ import { MidasCoreLogo } from '@/assets/logo/MidasCoreLogo';
 const features = [
   {
     icon: ArrowLeftRight,
-    title: 'Transaction Management',
-    description: 'Atomic settlement, idempotency protection, and decimal precision.',
+    title: 'Instant Transfers',
+    description: 'Account-to-account INR transfers with built-in duplicate protection.',
   },
   {
     icon: ShieldAlert,
-    title: 'Fraud Monitoring',
-    description: 'Machine-learning risk scoring in non-blocking monitoring mode.',
+    title: 'Live Risk Monitoring',
+    description: 'Automated anomaly scoring that flags unusual activity without blocking you.',
   },
   {
     icon: BarChart3,
-    title: 'Financial Intelligence',
-    description: 'Customer 360 insights, cash-flow trends, and AI-assisted summaries.',
+    title: 'Cash-Flow Analytics',
+    description: 'Spending trends, customer insights, and downloadable PDF statements.',
   },
 ];
 
@@ -38,15 +38,14 @@ export function AuthBrandPanel() {
       <div className="relative z-10 mx-auto my-auto w-full max-w-[460px] space-y-5 py-2">
         <div className="space-y-2">
           <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-white xl:text-[36px]">
-            Financial clarity.
+            Banking intelligence.
             <br />
             <span className="bg-gradient-to-r from-[#34D399] to-[#10B981] bg-clip-text text-transparent">
-              Intelligent decisions.
+              Built for precision.
             </span>
           </h1>
           <p className="text-sm leading-relaxed text-slate-300/90">
-            Manage transactions, explore financial insights and monitor suspicious activity from one
-            secure workspace.
+            Move funds, track cash flow, and review risk alerts from one workspace.
           </p>
         </div>
 

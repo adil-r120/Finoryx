@@ -60,8 +60,8 @@ export function MyRiskAlertsPage() {
           </div>
         </div>
         <Alert variant="info" title="Monitoring Notice">
-          Automated monitoring flags unusual patterns for review. A flagged transaction does not
-          confirm fraudulent activity, and your account transfers remain unaffected.
+          Unusual activity is flagged automatically for review. Flagged transfers are not
+          confirmed fraud, and your account remains unaffected.
         </Alert>
 
         <Card title="Flagged Personal Transactions" description="Scoped strictly to your owned account">

@@ -139,7 +139,7 @@ describe('AssistantPage, Conversation History & Security', () => {
     await user.click(screen.getByText('Monthly Platform Overview'));
     expect(screen.getByText('Platform settled volume is ₹2,87,845.23.')).toBeInTheDocument();
 
-    const input = screen.getByLabelText('Message Midas AI');
+    const input = screen.getByLabelText('Message Finoryx AI');
     await user.type(input, 'What about last month?{Enter}');
     await waitFor(() => {
       expect(assistantService.sendMessage).toHaveBeenCalledWith(
