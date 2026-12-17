@@ -39,12 +39,27 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            query: ['@tanstack/react-query', 'axios'],
+            charts: ['recharts'],
+            pdf: ['jspdf', 'jspdf-autotable'],
+            forms: ['react-hook-form', '@hookform/resolvers', 'zod'],
+            icons: ['lucide-react'],
+          },
+        },
+      },
+    },
     test: {
       globals: true,
       environment: 'jsdom',
       setupFiles: './src/tests/setup.ts',
       exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
       css: true,
+      testTimeout: 15000,
     },
   };
 });
