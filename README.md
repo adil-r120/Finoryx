@@ -1,6 +1,6 @@
 # Finoryx | AI-Powered Financial Intelligence & Fraud Analytics
 
-**Finoryx** (MidasCore 2.0) is a full-stack financial transaction processing, fraud monitoring, business analytics, and reporting demonstration platform built with **Java 17**, **Spring Boot 3.2.5**, **Apache Kafka**, **Python FastAPI**, **Scikit-learn**, and **React 19 + TypeScript**.
+**Finoryx** is a full-stack financial transaction processing, fraud monitoring, business analytics, and reporting demonstration platform built with **Java 17**, **Spring Boot 3.2.5**, **Apache Kafka**, **Python FastAPI**, **Scikit-learn**, and **React 19 + TypeScript**.
 
 > **Important Notice**: This application is a demonstration and engineering portfolio project. It does **not** process real banking funds or connect to live payment networks.
 
@@ -8,7 +8,7 @@
 
 ## 1. Project Overview
 
-MidasCore models an end-to-end financial ledger and intelligence platform:
+Finoryx models an end-to-end financial ledger and intelligence platform:
 
 - **Starter Foundation vs. Independent Enhancements**: Built upon an asynchronous Kafka transaction-ingestion starter skeleton (`TransactionListener`, `TaskOneTests`–`TaskFiveTests`, incentive microservice JAR), and independently extended with `BigDecimal` financial precision, atomic settlement, idempotency, optimistic locking, audit logging, Spring Security + JWT RBAC, Customer 360 & business KPI analytics, an offline-trained Random Forest fraud scoring service, a read-only Gemini financial assistant with deterministic fallback, a React/TypeScript dashboard, and client-side PDF/CSV financial reporting.
 
