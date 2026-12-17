@@ -4,7 +4,13 @@ server:
 general:
   kafka-topic: trader-updates
 
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
+
 spring:
+  application:
+    name: MidasCore
   datasource:
     url: jdbc:h2:mem:midasdb;DB_CLOSE_DELAY=-1
     driver-class-name: org.h2.Driver
@@ -12,13 +18,19 @@ spring:
     password:
   h2:
     console:
-      enabled: true
+      enabled: false
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
       group-id: midas-group
       auto-offset-reset: earliest
@@ -36,3 +48,58 @@ services:
     connect-timeout-ms: 5000
     read-timeout-ms: 5000
 
+fraud:
+  detection:
+    enabled: ${FRAUD_DETECTION_ENABLED:false}
+    service-url: ${FRAUD_DETECTION_URL:http://127.0.0.1:8000}
+    connect-timeout-ms: ${FRAUD_CONNECT_TIMEOUT_MS:1000}
+    read-timeout-ms: ${FRAUD_READ_TIMEOUT_MS:2000}
+
+analytics:
+  reporting-timezone: ${ANALYTICS_TIMEZONE:Asia/Kolkata}
+  default-range-days: 30
+  max-range-days: 366
+  segmentation:
+    high-activity-min-tx: 30
+    moderate-activity-min-tx: 10
+    low-activity-min-tx: 1
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:1800}
+    issuer: ${JWT_ISSUER:midascore}
+    audience: ${JWT_AUDIENCE:midascore-api}
+  bcrypt-strength: 12
+  login:
+    max-failed-attempts: 5
+    cooldown-minutes: 15
+  demo:
+    enabled: ${SECURITY_DEMO_ENABLED:false}
+    admin-password: ${DEMO_ADMIN_PASSWORD:}
+    analyst-password: ${DEMO_ANALYST_PASSWORD:}
+    customer-password: ${DEMO_CUSTOMER_PASSWORD:}
+
+ai:
+  gemini:
+    enabled: ${GEMINI_ENABLED:false}
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.8-flash}
+    base-url: https://generativelanguage.googleapis.com/v1beta/models
+    connect-timeout-ms: 5000
+    read-timeout-ms: ${GEMINI_READ_TIMEOUT_MS:60000}
+    max-output-tokens: ${GEMINI_MAX_OUTPUT_TOKENS:2048}
+    temperature: 0.2
+  assistant:
+    rate-limit-per-minute: 10
+    max-message-length: 1000
+    max-context-messages: 10
+    max-suggested-questions: 5
+    retention-days: 30
+
+reporting:
+  export:
+    enabled: ${REPORTING_EXPORT_ENABLED:false}
+    directory: ${REPORTING_EXPORT_DIRECTORY:power-bi/data}
+    validation-directory: ${REPORTING_VALIDATION_DIRECTORY:power-bi/validation}
+    lookback-days: 90

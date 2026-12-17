@@ -25,8 +25,8 @@ jobs:
       - name: Grant Execute Permissions to Maven Wrapper
         run: chmod +x mvnw
 
-      - name: Compile & Package Application
-        run: ./mvnw clean package -DskipTests
+      - name: Compile, Test & Package Application
+        run: ./mvnw clean verify
 
       - name: Verify Build Artifact
         run: ls -lh target/midas-core-1.0.0.jar

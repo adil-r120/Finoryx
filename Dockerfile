@@ -11,7 +11,6 @@ RUN ./mvnw dependency:go-offline -B || true
 
 # Copy source code and build package
 COPY src ./src
-COPY application.yml .
 RUN ./mvnw clean package -DskipTests
 
 # Stage 2: Minimal Runtime stage
@@ -24,7 +23,6 @@ USER spring:spring
 
 # Copy built JAR from builder stage
 COPY --from=builder /app/target/midas-core-1.0.0.jar app.jar
-COPY application.yml .
 
 EXPOSE 33400
 

@@ -33,3 +33,34 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Datasets ###
+datasets/raw/
+datasets/cleaned/
+datasets/processed/
+Datasets/raw/
+Datasets/cleaned/
+Datasets/processed/
+datasets/*.csv
+*.csv
+
+### Frontend & Build ###
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+*.pdf
+
+### Machine Learning & Python ###
+machine-learning/.venv/
+machine-learning/models/*.joblib
+machine-learning/models/**/*.joblib
+machine-learning/models/*.pkl
+__pycache__/
+.pytest_cache/
+*.pyc
+
+### Environment & Secrets ###
+.env
+.env.*
+!.env.example

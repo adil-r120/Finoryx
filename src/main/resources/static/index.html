@@ -28,13 +28,35 @@
           <span class="text-lg font-bold tracking-tight text-white">MidasCore</span>
         </div>
       </div>
-      <div class="flex items-center space-x-4">
-        <button id="seedBtn" onclick="seedDatabase()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-1.5 rounded-lg border border-slate-700 transition font-medium flex items-center space-x-1.5">
+      <div class="flex items-center space-x-3">
+        <span id="authStatusBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Not signed in</span>
+        <button id="logoutBtn" onclick="logoutUser()" class="hidden text-xs bg-rose-900/60 hover:bg-rose-800 text-rose-200 px-3 py-1.5 rounded-lg border border-rose-700 transition font-medium">
+          Logout
+        </button>
+        <button id="seedBtn" onclick="seedDatabase()" class="hidden text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-1.5 rounded-lg border border-slate-700 transition font-medium flex items-center space-x-1.5">
           <span>⚡ Initialize Demo Accounts</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Minimal Authentication Bar (in-memory JWT only) -->
+  <section id="authSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full">
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <form id="loginForm" onsubmit="loginUser(event)" class="flex flex-wrap items-center gap-2">
+        <input id="loginIdentifier" type="text" placeholder="Username or email" required class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" />
+        <input id="loginPassword" type="password" placeholder="Password" required class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" />
+        <button type="submit" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-semibold px-3.5 py-1.5 rounded-lg transition">Sign In</button>
+      </form>
+      <form id="registerForm" onsubmit="registerUser(event)" class="flex flex-wrap items-center gap-2">
+        <input id="regUsername" type="text" placeholder="New username" required class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" />
+        <input id="regEmail" type="email" placeholder="Email" required class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" />
+        <input id="regPassword" type="password" placeholder="Password (8+ chars)" required class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" />
+        <button type="submit" class="text-xs bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-semibold px-3.5 py-1.5 rounded-lg transition">Register Customer</button>
+      </form>
+      <p id="authFeedback" class="text-xs text-slate-400 w-full hidden"></p>
+    </div>
+  </section>
 
   <!-- Main Container -->
   <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
@@ -213,15 +235,124 @@
   <!-- Dashboard JavaScript Logic -->
   <script>
     let usersCache = [];
+    // Store JWT strictly in JavaScript memory (never localStorage, sessionStorage, or URLs)
+    let accessToken = null;
+    let currentUser = null;
+
+    function setAuthFeedback(isSuccess, text) {
+      const el = document.getElementById('authFeedback');
+      el.className = isSuccess ? 'text-xs text-emerald-400 w-full' : 'text-xs text-rose-400 w-full';
+      el.textContent = text;
+      el.classList.remove('hidden');
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById('authStatusBadge');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const seedBtn = document.getElementById('seedBtn');
+      const authSection = document.getElementById('authSection');
+      if (currentUser && accessToken) {
+        badge.textContent = `${currentUser.username} (${currentUser.role})`;
+        logoutBtn.classList.remove('hidden');
+        authSection.classList.add('hidden');
+        if (currentUser.role === 'ADMIN') {
+          seedBtn.classList.remove('hidden');
+        } else {
+          seedBtn.classList.add('hidden');
+        }
+      } else {
+        badge.textContent = 'Not signed in';
+        logoutBtn.classList.add('hidden');
+        seedBtn.classList.add('hidden');
+        authSection.classList.remove('hidden');
+      }
+    }
+
+    async function authFetch(url, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (accessToken) {
+        headers['Authorization'] = `Bearer ${accessToken}`;
+      }
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401 && accessToken) {
+        accessToken = null;
+        currentUser = null;
+        updateAuthUI();
+        setAuthFeedback(false, 'Session expired or token invalidated. Please sign in again.');
+      }
+      return res;
+    }
+
+    async function loginUser(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value;
+      const password = document.getElementById('loginPassword').value;
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier, password })
+      });
+      const data = await res.json();
+      if (res.ok && data.accessToken) {
+        accessToken = data.accessToken;
+        currentUser = data.user;
+        document.getElementById('loginPassword').value = '';
+        updateAuthUI();
+        await loadDashboard();
+      } else {
+        setAuthFeedback(false, data.message || 'Authentication failed.');
+      }
+    }
+
+    async function registerUser(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password, confirmPassword: password })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('regPassword').value = '';
+        setAuthFeedback(true, `Registered customer '${data.username}'. You can now sign in.`);
+      } else {
+        setAuthFeedback(false, data.message || 'Registration failed.');
+      }
+    }
+
+    async function logoutUser() {
+      if (accessToken) {
+        await authFetch('/api/auth/logout', { method: 'POST' });
+      }
+      accessToken = null;
+      currentUser = null;
+      updateAuthUI();
+    }
 
     async function loadDashboard() {
-      await loadUsers();
-      await loadHistory();
+      updateAuthUI();
+      if (!accessToken) {
+        return;
+      }
+      if (currentUser && currentUser.role === 'ADMIN') {
+        await loadUsers();
+        await loadHistory();
+      } else if (currentUser && currentUser.financialAccountId) {
+        const balRes = await authFetch('/api/accounts/me/balance');
+        if (balRes.ok) {
+          const bal = await balRes.json();
+          document.getElementById('balanceDisplay').textContent = '$' + (bal.amount || 0).toFixed(2);
+          document.getElementById('balanceUserTag').textContent = `${currentUser.username} (#${currentUser.financialAccountId})`;
+        }
+      }
     }
 
     async function loadUsers() {
       try {
-        const res = await fetch('/api/users');
+        const res = await authFetch('/api/users');
         if (!res.ok) throw new Error('Failed to fetch accounts');
         const users = await res.json();
         usersCache = users;
@@ -270,7 +401,7 @@
 
     async function loadHistory() {
       try {
-        const res = await fetch('/api/transactions/history');
+        const res = await authFetch('/api/transactions/history');
         if (!res.ok) throw new Error('Failed to fetch transactions');
         const txs = await res.json();
 
@@ -303,7 +434,7 @@
       if (!userId) return;
 
       try {
-        const res = await fetch(`/balance?userId=${userId}`);
+        const res = await authFetch(`/balance?userId=${userId}`);
         const data = await res.json();
         const user = usersCache.find(u => u.id == userId);
         const name = user ? user.name : 'External';
@@ -331,7 +462,7 @@
       btn.classList.add('opacity-50');
 
       try {
-        const res = await fetch('/api/transactions', {
+        const res = await authFetch('/api/transactions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ senderId: parseInt(senderId), recipientId: parseInt(recipientId), amount })
@@ -356,7 +487,7 @@
 
     async function seedDatabase() {
       try {
-        const res = await fetch('/api/users/seed', { method: 'POST' });
+        const res = await authFetch('/api/users/seed', { method: 'POST' });
         const data = await res.json();
         alert(data.message);
         await loadDashboard();

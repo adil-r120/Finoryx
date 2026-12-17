@@ -1,0 +1,9 @@
+target/
+datasets/
+docs/
+.git/
+.github/
+.idea/
+.vscode/
+*.md
+!README.md
