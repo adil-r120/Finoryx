@@ -41,7 +41,7 @@ $env:DB_PASSWORD = Read-Host -Prompt "Enter midascore_app DB password" -AsSecure
 $env:APP_SEED_ENABLED = "true"
 ```
 
-## 5. Start and Verify MidasCore with PostgreSQL
+## 5. Start and Verify Finoryx with PostgreSQL
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```

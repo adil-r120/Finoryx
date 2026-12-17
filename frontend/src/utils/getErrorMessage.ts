@@ -7,7 +7,7 @@ export function getErrorMessage(error: unknown, fallback = 'An unexpected error 
     const serverMessage = error.response?.data?.message;
 
     if (!error.response) {
-      return 'Unable to reach the MidasCore backend service. Verify the server is running and try again.';
+      return 'Unable to reach the Finoryx backend service. Verify the server is running and try again.';
     }
     if (status === 429) {
       return serverMessage || 'Too many requests. Please wait a moment before trying again.';

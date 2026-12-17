@@ -1,11 +1,11 @@
 # Finoryx — Project Structure
 
 ## Overview
-MidasCore 2.0 follows a clean, layered Spring Boot architecture under the base package `com.jpmc.midascore`. Each package has a single, clear responsibility.
+Finoryx 2.0 follows a clean, layered Spring Boot architecture under the base package `com.jpmc.midascore`. Each package has a single, clear responsibility.
 
 ```text
 src/main/java/com/jpmc/midascore/
-├── MidasCoreApplication.java          # Spring Boot entry point
+├── FinoryxApplication.java          # Spring Boot entry point
 ├── component/
 │   ├── DatabaseConduit.java           # Data access facade over JPA repositories
 │   ├── IncentiveClient.java           # HTTP client for external Incentive API with 0.00 fallback

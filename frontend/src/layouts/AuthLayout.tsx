@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MidasCoreLogo } from '@/assets/logo/MidasCoreLogo';
+import { FinoryxLogo } from '@/assets/logo/FinoryxLogo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { AuthBrandPanel } from '@/components/auth/AuthBrandPanel';
 import { AuthFlowIllustration } from '@/assets/illustrations/AuthFlowIllustration';
@@ -19,7 +19,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       <main className="relative z-10 flex w-full flex-col justify-between bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.10),transparent_55%)] px-5 py-4 sm:px-8 lg:w-1/2 lg:px-10">
         <div className="flex items-center justify-between pr-0.5">
           <div className="lg:hidden">
-            <MidasCoreLogo />
+            <FinoryxLogo />
           </div>
           <div className="ml-auto">
             <ThemeToggle />

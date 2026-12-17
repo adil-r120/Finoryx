@@ -24,10 +24,10 @@ describe('ThemeToggle', () => {
     await user.click(toggle);
 
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(localStorage.getItem('midascore-theme')).toBe('dark');
+    expect(localStorage.getItem('finoryx-theme')).toBe('dark');
 
     await user.click(screen.getByRole('button', { name: /switch to light mode/i }));
     expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(localStorage.getItem('midascore-theme')).toBe('light');
+    expect(localStorage.getItem('finoryx-theme')).toBe('light');
   });
 });

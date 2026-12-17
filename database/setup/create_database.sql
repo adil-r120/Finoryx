@@ -1,4 +1,4 @@
--- Manual PostgreSQL provisioning script for MidasCore (run as PostgreSQL superuser, e.g. postgres).
+-- Manual PostgreSQL provisioning script for Finoryx (run as PostgreSQL superuser, e.g. postgres).
 -- Replace the placeholder password before executing. Do not commit real passwords.
 
 CREATE USER midascore_app WITH PASSWORD 'REPLACE_WITH_STRONG_PASSWORD';

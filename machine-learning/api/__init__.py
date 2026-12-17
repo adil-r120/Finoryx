@@ -1,1 +1,1 @@
-# MidasCore FastAPI Fraud Prediction Service
+# Finoryx FastAPI Fraud Prediction Service

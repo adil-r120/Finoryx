@@ -221,7 +221,7 @@ describe('Finoryx AI Floating Assistant & Composer', () => {
 
   it('handles HTTP 429 rate limiting, preserves draft on error, and masks/blocks copy in privacy mode', async () => {
     const user = userEvent.setup();
-    localStorage.setItem('midascore-privacy', 'true');
+    localStorage.setItem('finoryx-privacy', 'true');
 
     const headers = new AxiosHeaders({ 'retry-after': '30' });
     const err429 = new axios.AxiosError('Too Many Requests', 'ERR_BAD_REQUEST', undefined, undefined, {

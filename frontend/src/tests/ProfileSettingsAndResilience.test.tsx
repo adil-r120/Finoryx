@@ -87,16 +87,16 @@ describe('Profile, Settings, Password Change & ErrorBoundary', () => {
     renderPage(<SettingsPage />);
 
     await user.click(screen.getByRole('button', { name: 'Dark' }));
-    expect(localStorage.getItem('midascore-theme')).toBe('dark');
+    expect(localStorage.getItem('finoryx-theme')).toBe('dark');
 
     await user.click(screen.getByRole('button', { name: 'System' }));
-    expect(localStorage.getItem('midascore-theme')).toBe('system');
+    expect(localStorage.getItem('finoryx-theme')).toBe('system');
 
     await user.click(screen.getByRole('switch', { name: 'Toggle privacy mode' }));
-    expect(localStorage.getItem('midascore-privacy')).toBe('true');
+    expect(localStorage.getItem('finoryx-privacy')).toBe('true');
 
     await user.click(screen.getByRole('switch', { name: 'Toggle compact sidebar' }));
-    expect(localStorage.getItem('midascore-sidebar-compact')).toBe('true');
+    expect(localStorage.getItem('finoryx-sidebar-compact')).toBe('true');
   });
 
   it('validates password mismatch and redirects to /login after successful password change', async () => {

@@ -103,7 +103,7 @@ def train_and_save_model(
     dataset_checksum = compute_sha256(raw_path) if raw_path.exists() else "synthetic-test"
 
     metadata = {
-        "model_name": "MidasCore RandomForest Fraud Detector",
+        "model_name": "Finoryx RandomForest Fraud Detector",
         "model_version": MODEL_VERSION,
         "algorithm": "RandomForestClassifier",
         "training_date_utc": datetime.now(timezone.utc).isoformat(),

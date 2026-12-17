@@ -1,4 +1,4 @@
-# MidasCore Datasets Directory
+# Finoryx Datasets Directory
 
 ## Purpose
 This directory stores external financial transaction datasets reserved for **Phase 3 (Machine Learning Fraud Detection)**.

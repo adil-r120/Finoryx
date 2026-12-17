@@ -1,5 +1,5 @@
 {
-  "model_name": "MidasCore RandomForest Fraud Detector",
+  "model_name": "Finoryx RandomForest Fraud Detector",
   "model_version": "1.0.0",
   "algorithm": "RandomForestClassifier",
   "training_date_utc": "2026-12-17T07:45:40.187021+00:00",
@@ -24,7 +24,7 @@
       "name": "amount",
       "dtype": "float64",
       "description": "Transaction principal amount.",
-      "source": "PaySim amount / MidasCore TransactionRequest.amount",
+      "source": "PaySim amount / Finoryx TransactionRequest.amount",
       "missing_handling": "Rejected at validation",
       "live_available": true
     },
@@ -56,7 +56,7 @@
       "name": "type",
       "dtype": "string",
       "description": "Standardized transaction type (TRANSFER, CASH_OUT, PAYMENT, CASH_IN, DEBIT).",
-      "source": "PaySim type / MidasCore TRANSFER",
+      "source": "PaySim type / Finoryx TRANSFER",
       "missing_handling": "Unknown types rejected or encoded with handle_unknown='ignore'",
       "live_available": true
     }

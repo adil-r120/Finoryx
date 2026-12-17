@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
                 res.writeHead(503, { 'Content-Type': 'application/json' });
                 res.end(
                   JSON.stringify({
-                    message: `Unable to reach MidasCore backend at ${proxyTarget}. Start Spring Boot and try again.`,
+                    message: `Unable to reach Finoryx backend at ${proxyTarget}. Start Spring Boot and try again.`,
                   })
                 );
               }

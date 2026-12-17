@@ -2,7 +2,7 @@
 
 ## Overview
 
-The MidasCore 2.0 AI Financial Assistant provides a read-only, role-scoped natural-language interface over existing transaction, analytics, and fraud monitoring services.
+The Finoryx 2.0 AI Financial Assistant provides a read-only, role-scoped natural-language interface over existing transaction, analytics, and fraud monitoring services.
 
 ## Design Principles
 

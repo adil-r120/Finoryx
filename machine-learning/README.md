@@ -1,4 +1,4 @@
-# MidasCore Machine Learning Fraud Detection (Phase 3)
+# Finoryx Machine Learning Fraud Detection (Phase 3)
 
 ## Overview
 This module implements a **Random Forest** fraud risk scoring pipeline trained on the synthetic **PaySim** mobile-money dataset (`datasets/raw/Financial Datasets For Fraud Detection.csv`) and served via **FastAPI** (`http://127.0.0.1:8000`) for monitoring integration with the Spring Boot backend.

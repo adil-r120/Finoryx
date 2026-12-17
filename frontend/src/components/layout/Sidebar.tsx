@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
-import { MidasCoreLogo } from '@/assets/logo/MidasCoreLogo';
+import { FinoryxLogo } from '@/assets/logo/FinoryxLogo';
 import { getFilteredNavigation } from '@/config/navigation';
 import type { UserRole } from '@/types/auth';
 import { SidebarItem } from './SidebarItem';
@@ -30,7 +30,7 @@ export function Sidebar({ role, privileges, collapsed, onToggleCollapse, onLogou
           collapsed ? 'justify-center' : 'justify-between'
         )}
       >
-        <MidasCoreLogo collapsed={collapsed} />
+        <FinoryxLogo collapsed={collapsed} />
         {!collapsed && (
           <button
             type="button"

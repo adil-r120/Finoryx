@@ -5,7 +5,7 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
 import { MobileNavigation } from '@/components/layout/MobileNavigation';
 
-const COMPACT_SIDEBAR_KEY = 'midascore-sidebar-compact';
+const COMPACT_SIDEBAR_KEY = 'finoryx-sidebar-compact';
 
 function getInitialSidebarCollapsed(): boolean {
   try {
@@ -34,8 +34,8 @@ export function DashboardLayout({ title, breadcrumb, children }: DashboardLayout
         setSidebarCollapsed(custom.detail);
       }
     };
-    window.addEventListener('midascore-sidebar-pref', onPrefChange);
-    return () => window.removeEventListener('midascore-sidebar-pref', onPrefChange);
+    window.addEventListener('finoryx-sidebar-pref', onPrefChange);
+    return () => window.removeEventListener('finoryx-sidebar-pref', onPrefChange);
   }, []);
 
   if (!user) {

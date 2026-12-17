@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const PRIVACY_KEY = 'midascore-privacy';
-const PRIVACY_EVENT = 'midascore-privacy-change';
+const PRIVACY_KEY = 'finoryx-privacy';
+const PRIVACY_EVENT = 'finoryx-privacy-change';
 
 export function usePrivacyMode() {
   const [hidden, setHidden] = useState<boolean>(() => {

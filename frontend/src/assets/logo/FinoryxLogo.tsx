@@ -1,12 +1,12 @@
 import { cn } from '@/utils/classNames';
 
-interface MidasCoreLogoProps {
+interface FinoryxLogoProps {
   collapsed?: boolean;
   inverted?: boolean;
   className?: string;
 }
 
-export function MidasCoreLogo({ collapsed = false, inverted = false, className }: MidasCoreLogoProps) {
+export function FinoryxLogo({ collapsed = false, inverted = false, className }: FinoryxLogoProps) {
   return (
     <div className={cn('inline-flex items-center gap-3 select-none', className)}>
       <svg

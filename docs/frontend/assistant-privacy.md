@@ -2,7 +2,7 @@
 
 ## Read-Only Financial Boundaries
 
-Midas AI is strictly read-only. It never executes transfers, modifies balances, changes roles, or approves transactions.
+Finoryx AI is strictly read-only. It never executes transfers, modifies balances, changes roles, or approves transactions.
 
 ## Privacy Mode Integration
 

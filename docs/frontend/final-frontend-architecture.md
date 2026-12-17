@@ -35,6 +35,6 @@
 | Customer Segments | `/segments` | `ADMIN`, `ANALYST` | `/api/analytics/customers/segments`, `/top` |
 | Fraud Monitoring | `/fraud-monitoring` | `ADMIN`, `ANALYST` | `/api/analytics/fraud/*`, `/api/fraud/predictions` |
 | Financial Analytics | `/analytics` | `CUSTOMER`, `ADMIN`, `ANALYST` | `/api/analytics/overview`, `/trends`, `/comparison`, `/customers/{id}/*` |
-| Midas AI Assistant | `/assistant` | `CUSTOMER`, `ADMIN`, `ANALYST` | `/api/assistant/*` |
+| Finoryx AI Assistant | `/assistant` | `CUSTOMER`, `ADMIN`, `ANALYST` | `/api/assistant/*` |
 | My Profile | `/profile` | `CUSTOMER`, `ADMIN`, `ANALYST` | `GET /api/profile`, `PUT /api/profile/password` |
 | Settings | `/settings` | `CUSTOMER`, `ADMIN`, `ANALYST` | `PUT /api/profile/password` |

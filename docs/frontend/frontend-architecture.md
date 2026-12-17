@@ -10,7 +10,7 @@
 - **Lucide React** icons + **Motion** (`prefers-reduced-motion` aware)
 
 ## Folder Structure
-- `src/assets/` — SVG logo (`MidasCoreLogo.tsx`) and auth illustration
+- `src/assets/` — SVG logo (`FinoryxLogo.tsx`) and auth illustration
 - `src/components/ui/` — Reusable primitives (`Button`, `Input`, `PasswordInput`, `Card`, `Badge`, `Spinner`, `Skeleton`, `Alert`, `Toast`, `Dropdown`, `ThemeToggle`)
 - `src/components/layout/` — `Sidebar`, `SidebarItem`, `Topbar`, `MobileNavigation`, `UserMenu`, `PageHeader`
 - `src/components/auth/` — `LoginForm`, `RegisterForm`, `AuthBrandPanel`

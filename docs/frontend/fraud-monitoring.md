@@ -2,7 +2,7 @@
 
 ## Overview
 
-MidasCore 2.0 integrates monitoring-only fraud detection powered by the backend `RandomForest` model (`v1.1.0`, decision threshold `0.95`). Fraud scoring never blocks transaction settlement and is never called directly from the React frontend.
+Finoryx 2.0 integrates monitoring-only fraud detection powered by the backend `RandomForest` model (`v1.1.0`, decision threshold `0.95`). Fraud scoring never blocks transaction settlement and is never called directly from the React frontend.
 
 ## Role-Specific Views
 

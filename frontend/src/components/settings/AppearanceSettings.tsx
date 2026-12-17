@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { useTheme } from '@/hooks/useTheme';
 import type { ThemeMode } from '@/types/api';
 
-const COMPACT_SIDEBAR_KEY = 'midascore-sidebar-compact';
+const COMPACT_SIDEBAR_KEY = 'finoryx-sidebar-compact';
 
 export function AppearanceSettings() {
   const { theme, setTheme } = useTheme();
@@ -21,7 +21,7 @@ export function AppearanceSettings() {
     setCompactSidebar(next);
     try {
       localStorage.setItem(COMPACT_SIDEBAR_KEY, String(next));
-      window.dispatchEvent(new CustomEvent('midascore-sidebar-pref', { detail: next }));
+      window.dispatchEvent(new CustomEvent('finoryx-sidebar-pref', { detail: next }));
     } catch {
       // Ignore storage errors
     }

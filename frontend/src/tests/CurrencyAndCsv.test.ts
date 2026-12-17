@@ -58,7 +58,7 @@ describe('INR Currency Formatting & CSV Export', () => {
     expect(formatPdfMoney(125000.5, false)).toBe('INR 1,25,000.50');
     expect(formatPdfMoney(-2500, true)).toBe('-₹2,500.00');
     expect(formatPdfMoney(null, true)).toBe('Unavailable');
-    expect(sanitizeReportFilename('MidasCore/Report:2026*12.pdf')).toBe('MidasCore_Report_2026_12.pdf');
+    expect(sanitizeReportFilename('Finoryx/Report:2026*12.pdf')).toBe('Finoryx_Report_2026_12.pdf');
 
     const origCreate = URL.createObjectURL;
     const origRevoke = URL.revokeObjectURL;
@@ -90,7 +90,7 @@ describe('INR Currency Formatting & CSV Export', () => {
       endDate: '2026-12-17',
       transactions: sampleTxs,
     });
-    await downloadTransactionsPdf(sampleTxs, 10, '2026-11-18 to 2026-12-17', 'MidasCore_Transactions_test.pdf');
+    await downloadTransactionsPdf(sampleTxs, 10, '2026-11-18 to 2026-12-17', 'Finoryx_Transactions_test.pdf');
     await downloadMonthlySummaryPdf({
       monthLabel: '2026-12-01 to 2026-12-17',
       monthTag: '2026-12',

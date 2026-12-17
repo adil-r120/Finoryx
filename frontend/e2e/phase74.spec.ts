@@ -30,7 +30,7 @@ async function signIn(page: Page, username: string, password: string) {
   await page.getByRole('button', { name: /sign in/i }).click();
 }
 
-test.describe('Phase 7.4 Midas AI Financial Assistant E2E', () => {
+test.describe('Phase 7.4 Finoryx AI Financial Assistant E2E', () => {
   test('verifies floating & full-page assistant, English/Hinglish/follow-up, fallback mode, history, deletion, privacy, roles, and 10 viewports', async ({
     page,
   }) => {
@@ -49,8 +49,8 @@ test.describe('Phase 7.4 Midas AI Financial Assistant E2E', () => {
     await signIn(page, 'demo_customer_01', custPass);
     await expect(page).toHaveURL(/\/customer/);
 
-    // Open floating Midas AI launcher
-    const launcher = page.getByRole('button', { name: 'Ask Midas AI' });
+    // Open floating Finoryx AI launcher
+    const launcher = page.getByRole('button', { name: 'Ask Finoryx AI' });
     await expect(launcher).toBeVisible();
     await launcher.click();
 
@@ -59,7 +59,7 @@ test.describe('Phase 7.4 Midas AI Financial Assistant E2E', () => {
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'assistant-floating-light.png') });
 
     // Ask English balance question
-    const input = page.getByLabel('Message Midas AI');
+    const input = page.getByLabel('Message Finoryx AI');
     await input.fill('What is my balance?');
     await input.press('Enter');
     await expect(page.getByText(/balance|₹/i).first()).toBeVisible({ timeout: 20_000 });
@@ -77,7 +77,7 @@ test.describe('Phase 7.4 Midas AI Financial Assistant E2E', () => {
     await expect(page.getByText('What is my balance?').first()).toBeVisible();
 
     // Ask Hinglish monthly summary + follow-up question
-    const fullInput = page.getByLabel('Message Midas AI');
+    const fullInput = page.getByLabel('Message Finoryx AI');
     await fullInput.fill('Is month maine kitna transfer kiya?');
     await fullInput.press('Enter');
     await page.waitForTimeout(800);
@@ -113,13 +113,13 @@ test.describe('Phase 7.4 Midas AI Financial Assistant E2E', () => {
 
     // Privacy mode screenshot on /assistant (enable privacy on /customer then return to /assistant)
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.evaluate(() => localStorage.setItem('midascore-privacy', 'true'));
+    await page.evaluate(() => localStorage.setItem('finoryx-privacy', 'true'));
     await page.getByRole('link', { name: 'Overview' }).first().click();
     await expect(page).toHaveURL(/\/customer/);
     await page.getByRole('link', { name: 'AI Assistant' }).first().click();
     await expect(page).toHaveURL(/\/assistant/);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'assistant-privacy-mode.png') });
-    await page.evaluate(() => localStorage.removeItem('midascore-privacy'));
+    await page.evaluate(() => localStorage.removeItem('finoryx-privacy'));
 
     // Delete conversation from history
     const deleteBtn = page.getByRole('button', { name: /delete conversation/i }).first();
@@ -142,7 +142,7 @@ test.describe('Phase 7.4 Midas AI Financial Assistant E2E', () => {
     await page.getByRole('link', { name: 'AI Assistant' }).first().click();
     await expect(page).toHaveURL(/\/assistant/);
 
-    const adminInput = page.getByLabel('Message Midas AI');
+    const adminInput = page.getByLabel('Message Finoryx AI');
     await adminInput.fill('Show the platform financial overview.');
     await adminInput.press('Enter');
     await page.waitForTimeout(800);
@@ -159,7 +159,7 @@ test.describe('Phase 7.4 Midas AI Financial Assistant E2E', () => {
     await page.getByRole('link', { name: 'AI Assistant' }).first().click();
     await expect(page).toHaveURL(/\/assistant/);
 
-    const analystInput = page.getByLabel('Message Midas AI');
+    const analystInput = page.getByLabel('Message Finoryx AI');
     await analystInput.fill('Show transaction trends.');
     await analystInput.press('Enter');
     await page.waitForTimeout(800);

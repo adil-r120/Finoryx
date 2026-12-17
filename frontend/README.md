@@ -1,6 +1,6 @@
-# MidasCore Frontend (Phases 7.1 – 7.5)
+# Finoryx Frontend (Phases 7.1 – 7.5)
 
-React 19 + TypeScript + Vite + Tailwind CSS v4 frontend for MidasCore 2.0, covering authentication & role-scoped navigation (Phase 7.1), financial dashboard, transfers & history (Phase 7.2), Financial Analytics, Customer 360, Segmentation & ML Fraud Monitoring (Phase 7.3), Midas AI Conversational Assistant (Phase 7.4), and Admin User Management, Security Audit Logs, Profile, Settings & Optimization (Phase 7.5).
+React 19 + TypeScript + Vite + Tailwind CSS v4 frontend for Finoryx 2.0, covering authentication & role-scoped navigation (Phase 7.1), financial dashboard, transfers & history (Phase 7.2), Financial Analytics, Customer 360, Segmentation & ML Fraud Monitoring (Phase 7.3), Finoryx AI Conversational Assistant (Phase 7.4), and Admin User Management, Security Audit Logs, Profile, Settings & Optimization (Phase 7.5).
 
 ## Prerequisites
 

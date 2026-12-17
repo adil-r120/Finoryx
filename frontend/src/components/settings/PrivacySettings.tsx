@@ -8,7 +8,7 @@ export function PrivacySettings() {
   return (
     <Card
       title="Financial Privacy"
-      description="Control how balances, analytics totals, and Midas AI responses are displayed"
+      description="Control how balances, analytics totals, and Finoryx AI responses are displayed"
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-start gap-3">
@@ -22,7 +22,7 @@ export function PrivacySettings() {
               Hide financial values by default
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              Masks account balances, dashboard KPIs, and Midas AI financial responses until
+              Masks account balances, dashboard KPIs, and Finoryx AI financial responses until
               explicitly revealed.
             </p>
           </div>

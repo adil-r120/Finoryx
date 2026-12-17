@@ -1,6 +1,6 @@
-# MidasCore Power BI Reporting (Phase 8.1)
+# Finoryx Power BI Reporting (Phase 8.1)
 
-This directory contains the Power BI-ready reporting pipeline outputs, validation reports, and data modeling documentation generated from the MidasCore `analytics-demo` H2 database.
+This directory contains the Power BI-ready reporting pipeline outputs, validation reports, and data modeling documentation generated from the Finoryx `analytics-demo` H2 database.
 
 ## Folder Structure
 

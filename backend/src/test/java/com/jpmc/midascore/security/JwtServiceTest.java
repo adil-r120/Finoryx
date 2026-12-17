@@ -66,7 +66,7 @@ class JwtServiceTest {
 
     @Test
     void wrongIssuerAudienceAndExpiredTokensAreRejected() {
-        String secret = "MidasCoreTestOnlySigningKeyForJUnitVerification256BitMinimum!";
+        String secret = "FinoryxTestOnlySigningKeyForJUnitVerification256BitMinimum!";
         SecretKeySpec key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
         NimbusJwtEncoder customEncoder = new NimbusJwtEncoder(new ImmutableSecret<>(key));
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();

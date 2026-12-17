@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { LogOut, X } from 'lucide-react';
-import { MidasCoreLogo } from '@/assets/logo/MidasCoreLogo';
+import { FinoryxLogo } from '@/assets/logo/FinoryxLogo';
 import { getFilteredNavigation } from '@/config/navigation';
 import type { UserRole } from '@/types/auth';
 import { SidebarItem } from './SidebarItem';
@@ -53,7 +53,7 @@ export function MobileNavigation({ open, role, privileges, onClose, onLogout }: 
             className="relative z-10 flex h-full w-[280px] max-w-[85vw] flex-col bg-[var(--bg-sidebar)] shadow-2xl"
           >
             <div className="flex h-16 items-center justify-between border-b border-[var(--border-sidebar)] px-4">
-              <MidasCoreLogo />
+              <FinoryxLogo />
               <button
                 ref={closeButtonRef}
                 type="button"

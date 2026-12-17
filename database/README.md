@@ -1,4 +1,4 @@
-# MidasCore Database Directory
+# Finoryx Database Directory
 
 ## Folder Structure
 - `database/setup/create_database.sql` — Manual PostgreSQL provisioning script to create the `midascore_app` role, `midascore` database, and `midascore_test` database.

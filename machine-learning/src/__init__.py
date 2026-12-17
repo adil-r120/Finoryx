@@ -1,1 +1,1 @@
-# MidasCore Machine Learning Package
+# Finoryx Machine Learning Package

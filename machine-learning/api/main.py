@@ -14,9 +14,9 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="MidasCore Fraud Detection API",
+    title="Finoryx Fraud Detection API",
     version="1.0.0",
-    description="Random Forest fraud risk scoring microservice for MidasCore Phase 3.",
+    description="Random Forest fraud risk scoring microservice for Finoryx Phase 3.",
     lifespan=lifespan,
 )
 

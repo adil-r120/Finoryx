@@ -12,4 +12,4 @@ The **My Profile** page (`/profile`) is available to `CUSTOMER`, `ADMIN`, and `A
 ## Password Change (`ChangePasswordForm`)
 
 - Integrates `PUT /api/profile/password` with Zod validation (`changePasswordSchema.ts`): current password required, new password 8–72 UTF-8 bytes (BCrypt limit), confirmation match, and new password distinct from current password.
-- On success, `logout()` clears the in-memory JWT, cancels pending requests, clears TanStack Query and Midas AI state, and redirects to `/login` with a confirmation message.
+- On success, `logout()` clears the in-memory JWT, cancels pending requests, clears TanStack Query and Finoryx AI state, and redirects to `/login` with a confirmation message.

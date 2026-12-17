@@ -1,5 +1,5 @@
 import { ArrowLeftRight, BarChart3, ShieldAlert } from 'lucide-react';
-import { MidasCoreLogo } from '@/assets/logo/MidasCoreLogo';
+import { FinoryxLogo } from '@/assets/logo/FinoryxLogo';
 
 const features = [
   {
@@ -32,7 +32,7 @@ export function AuthBrandPanel() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[460px]">
-        <MidasCoreLogo inverted />
+        <FinoryxLogo inverted />
       </div>
 
       <div className="relative z-10 mx-auto my-auto w-full max-w-[460px] space-y-5 py-2">
