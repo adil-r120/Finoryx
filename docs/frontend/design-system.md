@@ -1,4 +1,4 @@
-# MidasCore Design System
+# Finoryx — Design System
 
 ## Color Tokens (`src/styles/theme.css`)
 

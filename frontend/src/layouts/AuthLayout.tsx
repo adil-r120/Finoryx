@@ -31,7 +31,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         </div>
 
         <p className="text-center text-xs text-[var(--text-secondary)] lg:hidden">
-          MidasCore Financial Intelligence
+          Finoryx Financial Intelligence
         </p>
       </main>
     </div>

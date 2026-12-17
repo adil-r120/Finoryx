@@ -1,6 +1,6 @@
-# MidasCore — Financial Transaction Processing and Analytics
+# Finoryx | AI-Powered Financial Intelligence & Fraud Analytics
 
-**MidasCore** is a full-stack financial transaction processing, fraud monitoring, business analytics, and reporting demonstration platform built with **Java 17**, **Spring Boot 3.2.5**, **Apache Kafka**, **Python FastAPI**, **Scikit-learn**, and **React 19 + TypeScript**.
+**Finoryx** (MidasCore 2.0) is a full-stack financial transaction processing, fraud monitoring, business analytics, and reporting demonstration platform built with **Java 17**, **Spring Boot 3.2.5**, **Apache Kafka**, **Python FastAPI**, **Scikit-learn**, and **React 19 + TypeScript**.
 
 > **Important Notice**: This application is a demonstration and engineering portfolio project. It does **not** process real banking funds or connect to live payment networks.
 

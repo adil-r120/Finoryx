@@ -1,4 +1,4 @@
-# PostgreSQL Windows Setup Guide (MidasCore Phase 2)
+# Finoryx — PostgreSQL Windows Setup Guide (Phase 2)
 
 ## 1. Install PostgreSQL and pgAdmin on Windows
 1. Download the official Windows installer for **PostgreSQL 16** (or newer) from `https://www.postgresql.org/download/windows/`.

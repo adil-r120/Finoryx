@@ -1,4 +1,4 @@
-# MidasCore Database Relationships
+# Finoryx — Database Relationships
 
 ## Entity-Relationship Diagram
 

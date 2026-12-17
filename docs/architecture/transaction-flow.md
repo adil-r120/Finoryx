@@ -1,4 +1,4 @@
-# MidasCore 2.0 — Transaction Flow
+# Finoryx — Transaction Flow
 
 ## 1. Architecture Overview
 

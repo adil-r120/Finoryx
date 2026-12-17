@@ -35,12 +35,12 @@ export function SettingsPage() {
             <PrivacySettings />
             <Card
               title="Application Information"
-              description="Active MidasCore 2.0 platform capabilities"
+              description="Active Finoryx platform capabilities"
             >
               <dl className="divide-y divide-[var(--border-subtle)] text-sm">
                 <div className="flex items-center justify-between py-2.5">
                   <dt className="text-[var(--text-secondary)]">Application</dt>
-                  <dd className="font-semibold text-[var(--text-primary)]">MidasCore 2.0</dd>
+                  <dd className="font-semibold text-[var(--text-primary)]">Finoryx</dd>
                 </div>
                 <div className="flex items-center justify-between py-2.5">
                   <dt className="text-[var(--text-secondary)]">Release</dt>

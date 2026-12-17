@@ -44,7 +44,7 @@ export function MidasCoreLogo({ collapsed = false, inverted = false, className }
               inverted ? 'text-white' : 'text-[var(--text-primary)]'
             )}
           >
-            Midas<span className="text-[#059669] dark:text-[#34D399]">Core</span>
+            Fin<span className="text-[#059669] dark:text-[#34D399]">oryx</span>
           </span>
           <span
             className={cn(

@@ -72,7 +72,7 @@ export function AuthBrandPanel() {
       </div>
 
       <p className="relative z-10 mx-auto w-full max-w-[460px] text-[11px] text-slate-400">
-        MidasCore Financial Intelligence Workspace
+        Finoryx Financial Intelligence Workspace
       </p>
     </aside>
   );

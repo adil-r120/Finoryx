@@ -1,4 +1,4 @@
-# MidasCore Database Schema (Phase 2)
+# Finoryx — Database Schema (Phase 2)
 
 ## Overview
 PostgreSQL schema management is owned by **Flyway** (`src/main/resources/db/migration/V1`–`V4`), and **Hibernate** validates the schema on startup (`ddl-auto: validate`) when the `postgres` profile is active.

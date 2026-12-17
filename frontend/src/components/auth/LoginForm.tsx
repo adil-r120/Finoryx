@@ -58,7 +58,7 @@ export function LoginForm({
           Welcome back
         </h2>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Sign in to your MidasCore account.
+          Sign in to your Finoryx account.
         </p>
       </div>
 

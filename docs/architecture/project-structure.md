@@ -1,4 +1,4 @@
-# MidasCore 2.0 — Project Structure
+# Finoryx — Project Structure
 
 ## Overview
 MidasCore 2.0 follows a clean, layered Spring Boot architecture under the base package `com.jpmc.midascore`. Each package has a single, clear responsibility.
