@@ -2,7 +2,7 @@
 
 **Finoryx** is a full-stack financial transaction processing, fraud monitoring, business analytics, and reporting demonstration platform built with **Java 17**, **Spring Boot 3.2.5**, **Apache Kafka**, **Python FastAPI**, **Scikit-learn**, and **React 19 + TypeScript**.
 
-> **Important Notice**: This application is a demonstration and engineering portfolio project. It does **not** process real banking funds or connect to live payment networks.
+> **Important Notice**: Finoryx currently operates in a simulated ledger environment for demonstration and engineering evaluation. Integration with live banking rails and real-time payment networks is planned as a future implementation.
 
 ---
 
@@ -17,7 +17,7 @@ Finoryx models an end-to-end financial ledger and intelligence platform:
 ## 2. Main Features
 
 - **Atomic Transaction Settlement**: `BigDecimal` (`NUMERIC(19,2)`) arithmetic, `Idempotency-Key` + SHA-256 payload verification, `@Version` optimistic locking with bounded retries, and `REQUIRES_NEW` audit logging.
-- **Role-Based Security**: Stateless JWT authentication, BCrypt password hashing, login throttling, token revocation, server-side account ownership (`ADMIN`, `ANALYST`, `CUSTOMER`), and security audit logs.
+- **Role-Based Security**: Stateless JWT authentication, BCrypt password hashing, login throttling, token revocation, server-side account ownership (`ADMIN`,`CUSTOMER`), and security audit logs.
 - **Financial & Business Analytics**: Platform KPIs, `Asia/Kolkata` reporting boundaries, period-over-period comparisons, 24-hour/day-of-week/amount-tier behavior analytics, Customer 360 profiles, activity segmentation, top-customer concentration, and deterministic business insights.
 - **ML Fraud Monitoring**: Non-blocking FastAPI Random Forest (`v1.1.0`) risk scoring, prediction coverage tracking, and an offline PaySim benchmark comparison dashboard (`v1.0.0` vs `v1.1.0`).
 - **AI Financial Assistant (Finoryx AI)**: Read-only natural-language Q&A backed by Spring Boot financial context, Google Gemini API integration, and deterministic local fallback.
